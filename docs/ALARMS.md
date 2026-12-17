@@ -62,7 +62,8 @@ sets any missing backups, and removes leftovers. Working alarms are left alone, 
   both and ignores the "Read" label the app gives the stop button. Sliding opens the reading.
 - The alert uses AlarmKit's older `stopButton:` initialiser on purpose. The newer one is
   missing from early iOS 26.1 and stops the app from opening. This is the one build warning.
-- Sounds are `.caf` files in the app. Each must be under 30 seconds, or iOS plays
+- Sounds are `.caf` files in the app, made by us with `tools/make_tones.py` (no licence
+  needed). Each must be under 30 seconds, or iOS plays
   its default sound instead. A test checks this.
 - The iOS 26.1 simulator (build 23B5059e) fires alarms on time but does not draw the alarm
   screen. Open the app from its icon to carry on. Test the lock screen on a real iPhone.

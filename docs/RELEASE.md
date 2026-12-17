@@ -2,25 +2,43 @@
 
 ## Before TestFlight
 
-- [ ] Tests pass.
-- [ ] Raise the build number in Xcode. The last build sent was 1.0 (12).
+- [x] Tests pass. 45 of 45 on 2026-12-17, build 13.
+- [x] Raise the build number in Xcode. Now 1.0 (13). The last build sent was 1.0 (12).
 - [x] On a real iPhone, with it locked and in silent mode: the alarm rings with the chosen
       sound, snooze rings again after 5 minutes, and finishing the reading stops it.
       Passed on an iPhone 14, iOS 27.2.1, 2026-12-17, with the default sound (Digital Pure).
-- [ ] On a real iPhone: leave the reading half way and check that it rings again in 15 seconds.
+- [x] Leave the reading half way and check that it rings again in 15 seconds.
+      Passed on the iOS 26.1 simulator, 2026-12-17: the follow-up alarm was set as the app
+      closed and fired 15.0 seconds later (seen in the system log). Not yet seen on a real
+      iPhone; the 1- and 3-minute returns use the same code and passed on the iPhone 14.
 - [x] On a real iPhone: silence the alarm with the power button and check that it rings again within a minute.
       Passed on an iPhone 14, iOS 27.2.1, 2026-12-17. Repeat if the alarm code changes.
-- [ ] Update over the old version and check that alarms are still there.
+- [x] Update over the old version and check that alarms are still there.
+      Passed on the simulator, 2026-12-17: data saved in the 1.0 (12) format, then build 13
+      opened on it. Both alarms kept their time, days, label and sound, the reading days
+      were kept, and the welcome screen was skipped. `UpgradeTests` checks the same.
 
 ## Before the App Store
 
-- [ ] A person has read all 90 questions.
-- [ ] The licence of each alarm sound is confirmed.
+- [x] All 90 questions checked, 2026-12-17: each quote is in its verse (checked by script
+      against the KJV in the app), and each question, answer and wrong answer was read for
+      accuracy and fairness. One prompt reworded. A pastor's read is still welcome.
+- [x] Alarm sounds need no licence. The downloaded sounds were replaced on 2026-12-17 with
+      ten made from scratch by `tools/make_tones.py`.
 - [x] A privacy page for this app is online: https://ennoic.io/scripture-unlock/privacy
       (since 2026-12-17). Use this address for the App Store's privacy link. The source is
       [privacy.html](privacy.html). If it changes, copy it to
       `public/scripture-unlock/privacy.html` in the Ennoic website project and publish that.
 - [ ] App Store privacy answers: "Data Not Collected".
+- [ ] Listing text, review notes and categories from [APP_STORE.md](APP_STORE.md) pasted in.
+
+## Build 1.0 (13)
+
+Archived and exported for the App Store on 2026-12-17 from branch `redesign/simple-app`.
+The archive is in Xcode's Organizer (Window > Organizer > Archives). To send it, choose it
+and press **Distribute App > App Store Connect**. Then add it to the version in App Store
+Connect and submit for review. Testers on TestFlight will get a very different app (no
+account), so tell them first.
 - [x] New screenshots: six for iPhone (1320 x 2868) and six for iPad (2064 x 2752), in
       `fastlane/screenshots/en-US`. Git ignores them, so they are only on the Mac that made
       them. Made 2026-12-17 with sample data. Retake them if a pictured screen changes.

@@ -7,7 +7,7 @@ Each question: (question, right answer, [three wrong answers], verse, proof)
 
 PASSAGES = [
  ("The Lord is my shepherd", 19, 23, 1, 6, [
-  ("Where does the shepherd lead beside?", "Still waters", ["A great city", "A high wall", "An open gate"], 2, "beside the still waters"),
+  ("What does the shepherd lead him beside?", "Still waters", ["A great city", "A high wall", "An open gate"], 2, "beside the still waters"),
   ("Why does the writer fear no evil?", "God is with him", ["The valley is short", "He has an army", "He knows the way"], 4, "for thou art with me"),
   ("What follows him all the days of his life?", "Goodness and mercy", ["Gold and silver", "Fear and doubt", "Songs and dancing"], 6, "goodness and mercy shall follow me")]),
  ("New every morning", 25, 3, 21, 26, [
