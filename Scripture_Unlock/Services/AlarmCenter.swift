@@ -72,7 +72,7 @@ final class AlarmCenter {
             await setBackups(for: plan, now: now)
             return true
         } catch {
-            problem = "\(alarm.title) could not be set. Turn it off and on again, or restart your iPhone."
+            problem = "\(alarm.title) could not be set. Turn it off and on again, or restart your device."
             return false
         }
     }

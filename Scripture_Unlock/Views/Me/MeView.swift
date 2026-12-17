@@ -33,7 +33,7 @@ struct MeView: View {
 
                     Section("Settings") {
                         Picker(selection: $appearance) {
-                            Text("Same as iPhone").tag("system")
+                            Text("Same as device").tag("system")
                             Text("Light").tag("light")
                             Text("Dark").tag("dark")
                         } label: { Label("Appearance", systemImage: "circle.lefthalf.filled") }
@@ -101,9 +101,9 @@ struct PrivacyView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                Text("Your reading stays on your phone.").font(.title2.bold()).fontDesign(.serif)
+                Text("Your reading stays on your device.").font(.title2.bold()).fontDesign(.serif)
                 Text("There is no account. This app does not collect, send or sell any information about you.")
-                Text("Your alarms, reading days and saved verses are stored on this iPhone. They may be included in your own iPhone backup. Deleting the app deletes them.")
+                Text("Your alarms, reading days and saved verses are stored on this device. They may be included in your own backup. Deleting the app deletes them.")
                 Text("The Bible and the questions are inside the app, so it works without the internet.")
             }
             .frame(maxWidth: .infinity, alignment: .leading)

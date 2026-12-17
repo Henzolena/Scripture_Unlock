@@ -54,4 +54,4 @@ run that test.
 - Plain words. No feature names the reader has to learn.
 - Standard iOS controls and text styles, so large text, VoiceOver and dark mode work.
 - A failure the user should know about is shown to them, with the fix.
-- New data on the phone needs a line in this table and in `PrivacyView`.
+- New data on the phone needs a line in this table, in `PrivacyView` and in `docs/privacy.html`.

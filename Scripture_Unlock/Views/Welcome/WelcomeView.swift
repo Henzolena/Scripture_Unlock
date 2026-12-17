@@ -57,7 +57,7 @@ struct WelcomeView: View {
         VStack(spacing: 18) {
             Image(systemName: "alarm.fill").font(.system(size: 56)).foregroundStyle(Theme.gold).accessibilityHidden(true)
             Text("Let it ring").font(.title.bold()).fontDesign(.serif)
-            Text("iPhone will ask if this app can set alarms. Say yes, or your alarm can't ring.")
+            Text("You'll be asked if this app can set alarms. Say yes, or your alarm can't ring.")
                 .font(.title3).foregroundStyle(.white.opacity(0.8))
             Text("It rings even in silent mode.").font(.subheadline).foregroundStyle(Theme.gold)
         }
