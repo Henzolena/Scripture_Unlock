@@ -1,0 +1,90 @@
+import Foundation
+import Testing
+@testable import Scripture_Unlock
+
+@MainActor
+struct ContentTests {
+    @Test func wholeBibleIsInTheApp() {
+        #expect(Bible.shared.books.count == 66)
+        let total = Bible.shared.books.reduce(0) { sum, book in
+            sum + (1...book.chapters).reduce(0) { $0 + Bible.shared.verses(book: book.number, chapter: $1).count }
+        }
+        #expect(total == 31_102)
+    }
+
+    /// An alarm once showed no verses because the file was replaced while the app was open.
+    @Test func bibleKeepsWorkingIfItsFileIsRemoved() throws {
+        let copy = URL.temporaryDirectory.appending(path: "bible-\(UUID()).sqlite")
+        try FileManager.default.copyItem(at: #require(Bundle.main.url(forResource: "bible", withExtension: "sqlite")), to: copy)
+        let bible = Bible(file: copy)
+        try FileManager.default.removeItem(at: copy)
+        #expect(bible.verses(book: 49, chapter: 6, from: 10, to: 17).count == 8)
+    }
+
+    @Test func knownVersesAreInTheRightPlace() {
+        func text(_ b: Int, _ c: Int, _ v: Int) -> String { Bible.shared.verses(book: b, chapter: c, from: v, to: v).first?.text ?? "" }
+        #expect(text(43, 3, 16).hasPrefix("For God so loved the world"))
+        #expect(text(40, 2, 16).hasPrefix("Then Herod"))
+        #expect(text(41, 4, 40).contains("Why are ye so fearful?"))
+        #expect(text(66, 22, 21).hasPrefix("The grace of our Lord Jesus Christ"))
+        #expect(text(19, 23, 1).contains("The LORD is my shepherd"))
+    }
+
+    @Test func everyAnswerIsProvenByItsVerse() {
+        #expect(PassageLibrary.all.count == 30)
+        for passage in PassageLibrary.all {
+            let verses = Bible.shared.verses(of: passage)
+            #expect(verses.count == passage.lastVerse - passage.firstVerse + 1)
+            #expect(passage.questions.count == 3)
+            for question in passage.questions {
+                #expect(verses.first { $0.number == question.verse }?.text.contains(question.proof) == true, "\(question.prompt)")
+                #expect(Set(question.wrong + [question.answer]).count == 4)
+            }
+        }
+    }
+
+    @Test func dailyReadingChangesEachDayAndNeverRunsOut() {
+        let start = Date()
+        let ids = (0..<60).compactMap { PassageLibrary.forDay(start.addingTimeInterval(Double($0) * 86_400))?.id }
+        #expect(ids.count == 60)
+        #expect(ids[0] != ids[1])
+        #expect(Set(ids).count == 30)
+        #expect(PassageLibrary.forDay(Date(timeIntervalSince1970: 0)) != nil)
+    }
+
+    @Test func searchFindsVersesAndIgnoresSymbols() {
+        #expect(Bible.shared.search("loved the world").contains { $0.book == 43 && $0.chapter == 3 && $0.number == 16 })
+        #expect(Bible.shared.search("%%%").isEmpty)
+        #expect(Bible.shared.search("'; drop table verse").isEmpty)
+        #expect(Bible.shared.search("ab").isEmpty)
+    }
+
+    @Test func missedQuestionsComeBackAndNeverRunOut() {
+        let round = QuestionRound(passage: PassageLibrary.all[0], count: 3)
+        for _ in 0..<200 {
+            let asked = round.current!
+            #expect(asked.choices.count == 4)
+            #expect(!round.answer(asked.question.wrong[0]))
+            #expect(round.missed == asked.question)
+            round.continueAfterMiss()
+        }
+        while let asked = round.current { round.answer(asked.question.answer) }
+        #expect(round.isFinished)
+        #expect(round.correct == 3)
+        #expect(round.attempts == 203)
+    }
+}
+
+@MainActor
+struct StreakTests {
+    private let today = Date()
+    private func ago(_ days: Int...) -> [Date] { days.map { Calendar.current.date(byAdding: .day, value: -$0, to: today)! } }
+
+    @Test func countsDaysInARow() { #expect(Streak.count(readDays: ago(0, 1, 2), today: today) == 3) }
+    @Test func todayIsStillOpen() { #expect(Streak.count(readDays: ago(1, 2), today: today) == 2) }
+    @Test func oneMissedDayIsARest() { #expect(Streak.count(readDays: ago(0, 1, 3, 4), today: today) == 4) }
+    @Test func twoMissedDaysEndIt() { #expect(Streak.count(readDays: ago(0, 1, 4, 5), today: today) == 2) }
+    @Test func twoRestsInAWeekEndIt() { #expect(Streak.count(readDays: ago(0, 2, 4, 5), today: today) == 2) }
+    @Test func aRestEachWeekIsFine() { #expect(Streak.count(readDays: ago(0, 2, 3, 4, 5, 6, 7, 9), today: today) == 8) }
+    @Test func noDaysIsZero() { #expect(Streak.count(readDays: [], today: today) == 0) }
+}

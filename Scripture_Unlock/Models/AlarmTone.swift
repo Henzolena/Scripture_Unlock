@@ -1,6 +1,5 @@
 import Foundation
 import AVFoundation
-import UserNotifications
 
 // MARK: - AlarmTone
 
@@ -10,13 +9,6 @@ struct AlarmTone: Identifiable, Equatable {
     let id:          String   // used as toneIdentifier on Alarm
     let filename:    String   // without extension — matches *.caf in bundle
     let displayName: String   // shown in the picker
-    let emoji:       String   // visual accent in the picker row
-    let description: String   // short description of the sound character
-
-    /// Notification sound object ready to pass to UNNotificationContent.
-    var notificationSound: UNNotificationSound {
-        UNNotificationSound(named: UNNotificationSoundName(rawValue: "\(filename).caf"))
-    }
 
     // MARK: - All tones
 
@@ -24,72 +16,52 @@ struct AlarmTone: Identifiable, Equatable {
         AlarmTone(
             id: "alarm_digital_pure",
             filename: "alarm_digital_pure",
-            displayName: "Digital Pure",
-            emoji: "📳",
-            description: "Clean 884 Hz digital beep"
+            displayName: "Digital Pure"
         ),
         AlarmTone(
             id: "alarm_beep_close",
             filename: "alarm_beep_close",
-            displayName: "Classic Beep",
-            emoji: "⏰",
-            description: "Classic alarm clock beeping"
+            displayName: "Classic Beep"
         ),
         AlarmTone(
             id: "alarm_clock_1",
             filename: "alarm_clock_1",
-            displayName: "Alarm Clock",
-            emoji: "🕰️",
-            description: "Traditional alarm clock ring"
+            displayName: "Alarm Clock"
         ),
         AlarmTone(
             id: "alarm_clock_2",
             filename: "alarm_clock_2",
-            displayName: "Loud Clock",
-            emoji: "🔔",
-            description: "Loud persistent alarm ring"
+            displayName: "Loud Clock"
         ),
         AlarmTone(
             id: "alarm_clock_3",
             filename: "alarm_clock_3",
-            displayName: "Morning Bell",
-            emoji: "🛎️",
-            description: "Crisp morning alarm bell"
+            displayName: "Morning Bell"
         ),
         AlarmTone(
             id: "alarm_personal",
             filename: "alarm_personal",
-            displayName: "Personal Alert",
-            emoji: "📢",
-            description: "Personal safety alarm tone"
+            displayName: "Personal Alert"
         ),
         AlarmTone(
             id: "alarm_air_raid",
             filename: "alarm_air_raid",
-            displayName: "Air Raid",
-            emoji: "🚨",
-            description: "Urgent rising siren"
+            displayName: "Air Raid"
         ),
         AlarmTone(
             id: "alarm_siren_loop",
             filename: "alarm_siren_loop",
-            displayName: "Siren",
-            emoji: "🔊",
-            description: "Short looping siren blast"
+            displayName: "Siren"
         ),
         AlarmTone(
             id: "alarm_siren_fade",
             filename: "alarm_siren_fade",
-            displayName: "Wailing Siren",
-            emoji: "🌊",
-            description: "Long rising-and-falling siren"
+            displayName: "Wailing Siren"
         ),
         AlarmTone(
             id: "alarm_church_bell",
             filename: "alarm_church_bell",
-            displayName: "Church Bell",
-            emoji: "⛪",
-            description: "Deep resonant church bell"
+            displayName: "Church Bell"
         ),
     ]
 

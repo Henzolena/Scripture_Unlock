@@ -7,11 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		CC6E8B462FC6C67F001D843A /* Auth in Frameworks */ = {isa = PBXBuildFile; productRef = CC6E8B452FC6C67F001D843A /* Auth */; };
-		CC6E8B482FC6C67F001D843A /* Functions in Frameworks */ = {isa = PBXBuildFile; productRef = CC6E8B472FC6C67F001D843A /* Functions */; };
-		CC6E8B4A2FC6C67F001D843A /* PostgREST in Frameworks */ = {isa = PBXBuildFile; productRef = CC6E8B492FC6C67F001D843A /* PostgREST */; };
-		CC6E8B4C2FC6C67F001D843A /* Realtime in Frameworks */ = {isa = PBXBuildFile; productRef = CC6E8B4B2FC6C67F001D843A /* Realtime */; };
-		CC6E8B4E2FC6C67F001D843A /* Storage in Frameworks */ = {isa = PBXBuildFile; productRef = CC6E8B4D2FC6C67F001D843A /* Storage */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -59,11 +54,6 @@
 		CC6E8AB62FC6BD0E001D843A /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
-				CC6E8B4A2FC6C67F001D843A /* PostgREST in Frameworks */,
-				CC6E8B482FC6C67F001D843A /* Functions in Frameworks */,
-				CC6E8B462FC6C67F001D843A /* Auth in Frameworks */,
-				CC6E8B4E2FC6C67F001D843A /* Storage in Frameworks */,
-				CC6E8B4C2FC6C67F001D843A /* Realtime in Frameworks */,
 			);
 		};
 		CC6E8AC32FC6BD10001D843A /* Frameworks */ = {
@@ -117,11 +107,6 @@
 			);
 			name = Scripture_Unlock;
 			packageProductDependencies = (
-				CC6E8B452FC6C67F001D843A /* Auth */,
-				CC6E8B472FC6C67F001D843A /* Functions */,
-				CC6E8B492FC6C67F001D843A /* PostgREST */,
-				CC6E8B4B2FC6C67F001D843A /* Realtime */,
-				CC6E8B4D2FC6C67F001D843A /* Storage */,
 			);
 			productName = Scripture_Unlock;
 			productReference = CC6E8AB92FC6BD0E001D843A /* Scripture_Unlock.app */;
@@ -201,9 +186,6 @@
 			);
 			mainGroup = CC6E8AB02FC6BD0E001D843A;
 			minimizedProjectReferenceProxies = 1;
-			packageReferences = (
-				CC6E8B442FC6C67F001D843A /* XCRemoteSwiftPackageReference "supabase-swift" */,
-			);
 			preferredProjectObjectVersion = 90;
 			productRefGroup = CC6E8ABA2FC6BD0E001D843A /* Products */;
 			projectDirPath = "";
@@ -268,8 +250,6 @@
 /* Begin XCBuildConfiguration section */
 		CC6E8AD82FC6BD10001D843A /* Debug configuration for PBXProject "Scripture_Unlock" */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReferenceAnchor = CC6E8ABB2FC6BD0E001D843A /* Scripture_Unlock */;
-			baseConfigurationReferenceRelativePath = Resources/Secrets.xcconfig;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -334,8 +314,6 @@
 		};
 		CC6E8AD92FC6BD10001D843A /* Release configuration for PBXProject "Scripture_Unlock" */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReferenceAnchor = CC6E8ABB2FC6BD0E001D843A /* Scripture_Unlock */;
-			baseConfigurationReferenceRelativePath = Resources/Secrets.xcconfig;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -580,44 +558,6 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCRemoteSwiftPackageReference section */
-		CC6E8B442FC6C67F001D843A /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/supabase-community/supabase-swift.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 2.5.1;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		CC6E8B452FC6C67F001D843A /* Auth */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = CC6E8B442FC6C67F001D843A /* XCRemoteSwiftPackageReference "supabase-swift" */;
-			productName = Auth;
-		};
-		CC6E8B472FC6C67F001D843A /* Functions */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = CC6E8B442FC6C67F001D843A /* XCRemoteSwiftPackageReference "supabase-swift" */;
-			productName = Functions;
-		};
-		CC6E8B492FC6C67F001D843A /* PostgREST */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = CC6E8B442FC6C67F001D843A /* XCRemoteSwiftPackageReference "supabase-swift" */;
-			productName = PostgREST;
-		};
-		CC6E8B4B2FC6C67F001D843A /* Realtime */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = CC6E8B442FC6C67F001D843A /* XCRemoteSwiftPackageReference "supabase-swift" */;
-			productName = Realtime;
-		};
-		CC6E8B4D2FC6C67F001D843A /* Storage */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = CC6E8B442FC6C67F001D843A /* XCRemoteSwiftPackageReference "supabase-swift" */;
-			productName = Storage;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = CC6E8AB12FC6BD0E001D843A /* Project object */;
 }

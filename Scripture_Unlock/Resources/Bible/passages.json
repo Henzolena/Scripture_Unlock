@@ -1,0 +1,1292 @@
+[
+ {
+  "id": "19.23.1-6",
+  "title": "The Lord is my shepherd",
+  "book": 19,
+  "chapter": 23,
+  "firstVerse": 1,
+  "lastVerse": 6,
+  "questions": [
+   {
+    "prompt": "Where does the shepherd lead beside?",
+    "answer": "Still waters",
+    "wrong": [
+     "A great city",
+     "A high wall",
+     "An open gate"
+    ],
+    "verse": 2,
+    "proof": "beside the still waters"
+   },
+   {
+    "prompt": "Why does the writer fear no evil?",
+    "answer": "God is with him",
+    "wrong": [
+     "The valley is short",
+     "He has an army",
+     "He knows the way"
+    ],
+    "verse": 4,
+    "proof": "for thou art with me"
+   },
+   {
+    "prompt": "What follows him all the days of his life?",
+    "answer": "Goodness and mercy",
+    "wrong": [
+     "Gold and silver",
+     "Fear and doubt",
+     "Songs and dancing"
+    ],
+    "verse": 6,
+    "proof": "goodness and mercy shall follow me"
+   }
+  ]
+ },
+ {
+  "id": "25.3.21-26",
+  "title": "New every morning",
+  "book": 25,
+  "chapter": 3,
+  "firstVerse": 21,
+  "lastVerse": 26,
+  "questions": [
+   {
+    "prompt": "Why are we not consumed?",
+    "answer": "Because of the Lord's mercies",
+    "wrong": [
+     "Because we are strong",
+     "Because we worked hard",
+     "Because enemies left"
+    ],
+    "verse": 22,
+    "proof": "It is of the LORD'S mercies that we are not consumed"
+   },
+   {
+    "prompt": "How often are his compassions new?",
+    "answer": "Every morning",
+    "wrong": [
+     "Every year",
+     "Every seventh day",
+     "Once in a lifetime"
+    ],
+    "verse": 23,
+    "proof": "They are new every morning"
+   },
+   {
+    "prompt": "What is good for a person to do?",
+    "answer": "Hope and quietly wait",
+    "wrong": [
+     "Hurry and worry",
+     "Argue and complain",
+     "Hide and forget"
+    ],
+    "verse": 26,
+    "proof": "hope and quietly wait for the salvation of the LORD"
+   }
+  ]
+ },
+ {
+  "id": "41.1.35-39",
+  "title": "Up before day",
+  "book": 41,
+  "chapter": 1,
+  "firstVerse": 35,
+  "lastVerse": 39,
+  "questions": [
+   {
+    "prompt": "When did Jesus get up?",
+    "answer": "A great while before day",
+    "wrong": [
+     "At noon",
+     "After sunset",
+     "When the disciples woke him"
+    ],
+    "verse": 35,
+    "proof": "a great while before day"
+   },
+   {
+    "prompt": "What did he do in the solitary place?",
+    "answer": "He prayed",
+    "wrong": [
+     "He slept",
+     "He built an altar",
+     "He fished"
+    ],
+    "verse": 35,
+    "proof": "and there prayed"
+   },
+   {
+    "prompt": "What did he say he came to do?",
+    "answer": "Preach in the next towns",
+    "wrong": [
+     "Rest for a season",
+     "Return to Nazareth",
+     "Meet the governor"
+    ],
+    "verse": 38,
+    "proof": "Let us go into the next towns, that I may preach there also"
+   }
+  ]
+ },
+ {
+  "id": "40.6.25-34",
+  "title": "Do not worry",
+  "book": 40,
+  "chapter": 6,
+  "firstVerse": 25,
+  "lastVerse": 34,
+  "questions": [
+   {
+    "prompt": "Who feeds the birds of the air?",
+    "answer": "Your heavenly Father",
+    "wrong": [
+     "The farmers",
+     "The angels",
+     "The king"
+    ],
+    "verse": 26,
+    "proof": "your heavenly Father feedeth them"
+   },
+   {
+    "prompt": "Whose glory did not match the lilies?",
+    "answer": "Solomon's",
+    "wrong": [
+     "David's",
+     "Pharaoh's",
+     "Moses'"
+    ],
+    "verse": 29,
+    "proof": "Solomon in all his glory was not arrayed like one of these"
+   },
+   {
+    "prompt": "What should we seek first?",
+    "answer": "The kingdom of God",
+    "wrong": [
+     "Food and clothing",
+     "A long life",
+     "A good name"
+    ],
+    "verse": 33,
+    "proof": "seek ye first the kingdom of God"
+   }
+  ]
+ },
+ {
+  "id": "23.40.28-31",
+  "title": "Renewed strength",
+  "book": 23,
+  "chapter": 40,
+  "firstVerse": 28,
+  "lastVerse": 31,
+  "questions": [
+   {
+    "prompt": "What does the everlasting God never do?",
+    "answer": "Faint or grow weary",
+    "wrong": [
+     "Speak",
+     "Listen",
+     "Create"
+    ],
+    "verse": 28,
+    "proof": "fainteth not, neither is weary"
+   },
+   {
+    "prompt": "Who gets renewed strength?",
+    "answer": "Those who wait upon the Lord",
+    "wrong": [
+     "The fastest runners",
+     "The youngest",
+     "The richest"
+    ],
+    "verse": 31,
+    "proof": "they that wait upon the LORD shall renew their strength"
+   },
+   {
+    "prompt": "They shall mount up with wings like what?",
+    "answer": "Eagles",
+    "wrong": [
+     "Doves",
+     "Angels",
+     "Sparrows"
+    ],
+    "verse": 31,
+    "proof": "mount up with wings as eagles"
+   }
+  ]
+ },
+ {
+  "id": "50.4.4-9",
+  "title": "Think on these things",
+  "book": 50,
+  "chapter": 4,
+  "firstVerse": 4,
+  "lastVerse": 9,
+  "questions": [
+   {
+    "prompt": "What are we told to do always?",
+    "answer": "Rejoice in the Lord",
+    "wrong": [
+     "Stay silent",
+     "Fast",
+     "Travel"
+    ],
+    "verse": 4,
+    "proof": "Rejoice in the Lord alway"
+   },
+   {
+    "prompt": "What should we bring to God in prayer?",
+    "answer": "Our requests, with thanksgiving",
+    "wrong": [
+     "Only our successes",
+     "A list of enemies",
+     "Nothing at all"
+    ],
+    "verse": 6,
+    "proof": "with thanksgiving let your requests be made known unto God"
+   },
+   {
+    "prompt": "What will keep our hearts and minds?",
+    "answer": "The peace of God",
+    "wrong": [
+     "A strong will",
+     "A full house",
+     "Good advice"
+    ],
+    "verse": 7,
+    "proof": "the peace of God, which passeth all understanding"
+   }
+  ]
+ },
+ {
+  "id": "6.1.6-9",
+  "title": "Strong and courageous",
+  "book": 6,
+  "chapter": 1,
+  "firstVerse": 6,
+  "lastVerse": 9,
+  "questions": [
+   {
+    "prompt": "How often should he meditate on the book of the law?",
+    "answer": "Day and night",
+    "wrong": [
+     "Once a week",
+     "Only in battle",
+     "Once a year"
+    ],
+    "verse": 8,
+    "proof": "thou shalt meditate therein day and night"
+   },
+   {
+    "prompt": "What was he told not to turn from?",
+    "answer": "The law",
+    "wrong": [
+     "The river",
+     "The mountain",
+     "His tent"
+    ],
+    "verse": 7,
+    "proof": "turn not from it to the right hand or to the left"
+   },
+   {
+    "prompt": "Why should he not be afraid?",
+    "answer": "God is with him wherever he goes",
+    "wrong": [
+     "The enemy had fled",
+     "He had many chariots",
+     "The land was empty"
+    ],
+    "verse": 9,
+    "proof": "the LORD thy God is with thee whithersoever thou goest"
+   }
+  ]
+ },
+ {
+  "id": "19.121.1-8",
+  "title": "Where does my help come from?",
+  "book": 19,
+  "chapter": 121,
+  "firstVerse": 1,
+  "lastVerse": 8,
+  "questions": [
+   {
+    "prompt": "Where does help come from?",
+    "answer": "The Lord, who made heaven and earth",
+    "wrong": [
+     "The hills",
+     "The king",
+     "Strong friends"
+    ],
+    "verse": 2,
+    "proof": "My help cometh from the LORD, which made heaven and earth"
+   },
+   {
+    "prompt": "What will the one who keeps Israel never do?",
+    "answer": "Slumber or sleep",
+    "wrong": [
+     "Speak",
+     "Rejoice",
+     "Forgive"
+    ],
+    "verse": 4,
+    "proof": "shall neither slumber nor sleep"
+   },
+   {
+    "prompt": "For how long will the Lord keep you?",
+    "answer": "For evermore",
+    "wrong": [
+     "Until evening",
+     "For seven years",
+     "Until harvest"
+    ],
+    "verse": 8,
+    "proof": "even for evermore"
+   }
+  ]
+ },
+ {
+  "id": "43.3.16-21",
+  "title": "God so loved the world",
+  "book": 43,
+  "chapter": 3,
+  "firstVerse": 16,
+  "lastVerse": 21,
+  "questions": [
+   {
+    "prompt": "What did God give because he loved the world?",
+    "answer": "His only begotten Son",
+    "wrong": [
+     "A new law",
+     "A great prophet's staff",
+     "A golden crown"
+    ],
+    "verse": 16,
+    "proof": "he gave his only begotten Son"
+   },
+   {
+    "prompt": "Why did God send his Son into the world?",
+    "answer": "To save the world",
+    "wrong": [
+     "To condemn the world",
+     "To rule an army",
+     "To build a temple"
+    ],
+    "verse": 17,
+    "proof": "that the world through him might be saved"
+   },
+   {
+    "prompt": "What did people love instead of light?",
+    "answer": "Darkness",
+    "wrong": [
+     "Money",
+     "Music",
+     "Travel"
+    ],
+    "verse": 19,
+    "proof": "men loved darkness rather than light"
+   }
+  ]
+ },
+ {
+  "id": "45.8.35-39",
+  "title": "Nothing can separate us",
+  "book": 45,
+  "chapter": 8,
+  "firstVerse": 35,
+  "lastVerse": 39,
+  "questions": [
+   {
+    "prompt": "What are we through him who loved us?",
+    "answer": "More than conquerors",
+    "wrong": [
+     "Strangers",
+     "Servants of fear",
+     "Barely survivors"
+    ],
+    "verse": 37,
+    "proof": "we are more than conquerors through him that loved us"
+   },
+   {
+    "prompt": "What can separate us from God's love?",
+    "answer": "Nothing at all",
+    "wrong": [
+     "Death",
+     "Angels",
+     "Things to come"
+    ],
+    "verse": 39,
+    "proof": "shall be able to separate us from the love of God"
+   },
+   {
+    "prompt": "Where is this love of God found?",
+    "answer": "In Christ Jesus our Lord",
+    "wrong": [
+     "In hard work",
+     "In a holy city",
+     "In old songs"
+    ],
+    "verse": 39,
+    "proof": "which is in Christ Jesus our Lord"
+   }
+  ]
+ },
+ {
+  "id": "46.13.4-8",
+  "title": "Love is kind",
+  "book": 46,
+  "chapter": 13,
+  "firstVerse": 4,
+  "lastVerse": 8,
+  "questions": [
+   {
+    "prompt": "Which word describes charity, or love?",
+    "answer": "Kind",
+    "wrong": [
+     "Proud",
+     "Jealous",
+     "Easily provoked"
+    ],
+    "verse": 4,
+    "proof": "Charity suffereth long, and is kind"
+   },
+   {
+    "prompt": "What does love rejoice in?",
+    "answer": "The truth",
+    "wrong": [
+     "Winning",
+     "Iniquity",
+     "Praise"
+    ],
+    "verse": 6,
+    "proof": "rejoiceth in the truth"
+   },
+   {
+    "prompt": "What does love never do?",
+    "answer": "Fail",
+    "wrong": [
+     "Hope",
+     "Endure",
+     "Believe"
+    ],
+    "verse": 8,
+    "proof": "Charity never faileth"
+   }
+  ]
+ },
+ {
+  "id": "20.3.1-8",
+  "title": "Trust in the Lord",
+  "book": 20,
+  "chapter": 3,
+  "firstVerse": 1,
+  "lastVerse": 8,
+  "questions": [
+   {
+    "prompt": "What should we not lean on?",
+    "answer": "Our own understanding",
+    "wrong": [
+     "The Lord",
+     "Good friends",
+     "Wise counsel"
+    ],
+    "verse": 5,
+    "proof": "lean not unto thine own understanding"
+   },
+   {
+    "prompt": "What happens when we acknowledge God?",
+    "answer": "He directs our paths",
+    "wrong": [
+     "We never work again",
+     "We become famous",
+     "The road gets longer"
+    ],
+    "verse": 6,
+    "proof": "he shall direct thy paths"
+   },
+   {
+    "prompt": "Where should mercy and truth be written?",
+    "answer": "On the table of the heart",
+    "wrong": [
+     "On the city gate",
+     "On a stone wall",
+     "On a scroll"
+    ],
+    "verse": 3,
+    "proof": "write them upon the table of thine heart"
+   }
+  ]
+ },
+ {
+  "id": "40.11.25-30",
+  "title": "Come and rest",
+  "book": 40,
+  "chapter": 11,
+  "firstVerse": 25,
+  "lastVerse": 30,
+  "questions": [
+   {
+    "prompt": "Who is invited to come?",
+    "answer": "All who labour and are heavy laden",
+    "wrong": [
+     "Only the wise",
+     "Only the strong",
+     "Only the priests"
+    ],
+    "verse": 28,
+    "proof": "Come unto me, all ye that labour and are heavy laden"
+   },
+   {
+    "prompt": "What does Jesus promise them?",
+    "answer": "Rest",
+    "wrong": [
+     "Riches",
+     "Revenge",
+     "A throne"
+    ],
+    "verse": 28,
+    "proof": "I will give you rest"
+   },
+   {
+    "prompt": "How does he describe his burden?",
+    "answer": "Light",
+    "wrong": [
+     "Heavy",
+     "Secret",
+     "Unfair"
+    ],
+    "verse": 30,
+    "proof": "my burden is light"
+   }
+  ]
+ },
+ {
+  "id": "19.51.7-13",
+  "title": "A clean heart",
+  "book": 19,
+  "chapter": 51,
+  "firstVerse": 7,
+  "lastVerse": 13,
+  "questions": [
+   {
+    "prompt": "What does David want to be whiter than?",
+    "answer": "Snow",
+    "wrong": [
+     "Wool",
+     "Milk",
+     "Stone"
+    ],
+    "verse": 7,
+    "proof": "I shall be whiter than snow"
+   },
+   {
+    "prompt": "What does he ask God to create in him?",
+    "answer": "A clean heart",
+    "wrong": [
+     "A louder voice",
+     "A longer life",
+     "A new name"
+    ],
+    "verse": 10,
+    "proof": "Create in me a clean heart, O God"
+   },
+   {
+    "prompt": "What does he ask God to restore?",
+    "answer": "The joy of his salvation",
+    "wrong": [
+     "His palace",
+     "His army",
+     "His youth"
+    ],
+    "verse": 12,
+    "proof": "Restore unto me the joy of thy salvation"
+   }
+  ]
+ },
+ {
+  "id": "40.5.13-16",
+  "title": "Salt and light",
+  "book": 40,
+  "chapter": 5,
+  "firstVerse": 13,
+  "lastVerse": 16,
+  "questions": [
+   {
+    "prompt": "What are believers called in verse 13?",
+    "answer": "The salt of the earth",
+    "wrong": [
+     "The kings of the earth",
+     "The stones of the temple",
+     "The sand of the sea"
+    ],
+    "verse": 13,
+    "proof": "Ye are the salt of the earth"
+   },
+   {
+    "prompt": "What cannot be hid?",
+    "answer": "A city set on a hill",
+    "wrong": [
+     "A coin in a field",
+     "A boat at sea",
+     "A seed in the ground"
+    ],
+    "verse": 14,
+    "proof": "A city that is set on an hill cannot be hid"
+   },
+   {
+    "prompt": "Who should be glorified by our good works?",
+    "answer": "Our Father in heaven",
+    "wrong": [
+     "Ourselves",
+     "Our family",
+     "Our teachers"
+    ],
+    "verse": 16,
+    "proof": "glorify your Father which is in heaven"
+   }
+  ]
+ },
+ {
+  "id": "19.46.1-11",
+  "title": "Our refuge and strength",
+  "book": 19,
+  "chapter": 46,
+  "firstVerse": 1,
+  "lastVerse": 11,
+  "questions": [
+   {
+    "prompt": "God is a very present help in what?",
+    "answer": "Trouble",
+    "wrong": [
+     "Trade",
+     "Harvest",
+     "Travel"
+    ],
+    "verse": 1,
+    "proof": "a very present help in trouble"
+   },
+   {
+    "prompt": "What are we told to be, so we know he is God?",
+    "answer": "Still",
+    "wrong": [
+     "Busy",
+     "Loud",
+     "Afraid"
+    ],
+    "verse": 10,
+    "proof": "Be still, and know that I am God"
+   },
+   {
+    "prompt": "What does God make cease to the ends of the earth?",
+    "answer": "Wars",
+    "wrong": [
+     "Rivers",
+     "Songs",
+     "Winds"
+    ],
+    "verse": 9,
+    "proof": "He maketh wars to cease unto the end of the earth"
+   }
+  ]
+ },
+ {
+  "id": "1.1.1-5",
+  "title": "In the beginning",
+  "book": 1,
+  "chapter": 1,
+  "firstVerse": 1,
+  "lastVerse": 5,
+  "questions": [
+   {
+    "prompt": "What moved upon the face of the waters?",
+    "answer": "The Spirit of God",
+    "wrong": [
+     "A great wind of sand",
+     "A flock of birds",
+     "A ship"
+    ],
+    "verse": 2,
+    "proof": "the Spirit of God moved upon the face of the waters"
+   },
+   {
+    "prompt": "What did God speak into being first here?",
+    "answer": "Light",
+    "wrong": [
+     "Man",
+     "Trees",
+     "Fish"
+    ],
+    "verse": 3,
+    "proof": "Let there be light: and there was light"
+   },
+   {
+    "prompt": "What did God call the darkness?",
+    "answer": "Night",
+    "wrong": [
+     "Evil",
+     "Earth",
+     "Sea"
+    ],
+    "verse": 5,
+    "proof": "the darkness he called Night"
+   }
+  ]
+ },
+ {
+  "id": "43.15.1-8",
+  "title": "The true vine",
+  "book": 43,
+  "chapter": 15,
+  "firstVerse": 1,
+  "lastVerse": 8,
+  "questions": [
+   {
+    "prompt": "Who is the husbandman, the vine's keeper?",
+    "answer": "The Father",
+    "wrong": [
+     "Peter",
+     "The branches",
+     "A hired servant"
+    ],
+    "verse": 1,
+    "proof": "my Father is the husbandman"
+   },
+   {
+    "prompt": "What must a branch do to bear fruit?",
+    "answer": "Abide in the vine",
+    "wrong": [
+     "Grow alone",
+     "Find more rain",
+     "Grow thorns"
+    ],
+    "verse": 4,
+    "proof": "except it abide in the vine"
+   },
+   {
+    "prompt": "What can we do without him?",
+    "answer": "Nothing",
+    "wrong": [
+     "Most things",
+     "Small things",
+     "Only hard things"
+    ],
+    "verse": 5,
+    "proof": "without me ye can do nothing"
+   }
+  ]
+ },
+ {
+  "id": "48.5.22-26",
+  "title": "The fruit of the Spirit",
+  "book": 48,
+  "chapter": 5,
+  "firstVerse": 22,
+  "lastVerse": 26,
+  "questions": [
+   {
+    "prompt": "Which of these is fruit of the Spirit?",
+    "answer": "Longsuffering",
+    "wrong": [
+     "Envy",
+     "Strife",
+     "Vain glory"
+    ],
+    "verse": 22,
+    "proof": "love, joy, peace, longsuffering"
+   },
+   {
+    "prompt": "What is there against these things?",
+    "answer": "No law",
+    "wrong": [
+     "Many laws",
+     "A heavy tax",
+     "A great army"
+    ],
+    "verse": 23,
+    "proof": "against such there is no law"
+   },
+   {
+    "prompt": "If we live in the Spirit, how should we walk?",
+    "answer": "In the Spirit",
+    "wrong": [
+     "Alone",
+     "In haste",
+     "In pride"
+    ],
+    "verse": 25,
+    "proof": "let us also walk in the Spirit"
+   }
+  ]
+ },
+ {
+  "id": "49.6.10-17",
+  "title": "The armor of God",
+  "book": 49,
+  "chapter": 6,
+  "firstVerse": 10,
+  "lastVerse": 17,
+  "questions": [
+   {
+    "prompt": "Why put on the whole armor of God?",
+    "answer": "To stand against the devil's wiles",
+    "wrong": [
+     "To win a race",
+     "To impress others",
+     "To go on a journey"
+    ],
+    "verse": 11,
+    "proof": "stand against the wiles of the devil"
+   },
+   {
+    "prompt": "What is the shield?",
+    "answer": "Faith",
+    "wrong": [
+     "Peace",
+     "Truth",
+     "Salvation"
+    ],
+    "verse": 16,
+    "proof": "taking the shield of faith"
+   },
+   {
+    "prompt": "What is the sword of the Spirit?",
+    "answer": "The word of God",
+    "wrong": [
+     "A strong arm",
+     "A loud voice",
+     "A sharp mind"
+    ],
+    "verse": 17,
+    "proof": "the sword of the Spirit, which is the word of God"
+   }
+  ]
+ },
+ {
+  "id": "59.1.2-8",
+  "title": "If any of you lack wisdom",
+  "book": 59,
+  "chapter": 1,
+  "firstVerse": 2,
+  "lastVerse": 8,
+  "questions": [
+   {
+    "prompt": "What does the testing of faith produce?",
+    "answer": "Patience",
+    "wrong": [
+     "Anger",
+     "Wealth",
+     "Fame"
+    ],
+    "verse": 3,
+    "proof": "the trying of your faith worketh patience"
+   },
+   {
+    "prompt": "What should we do if we lack wisdom?",
+    "answer": "Ask God",
+    "wrong": [
+     "Give up",
+     "Pretend",
+     "Ask no one"
+    ],
+    "verse": 5,
+    "proof": "let him ask of God"
+   },
+   {
+    "prompt": "What is a wavering person like?",
+    "answer": "A wave of the sea",
+    "wrong": [
+     "A tall tree",
+     "A burning lamp",
+     "A locked door"
+    ],
+    "verse": 6,
+    "proof": "he that wavereth is like a wave of the sea"
+   }
+  ]
+ },
+ {
+  "id": "42.15.3-7",
+  "title": "The lost sheep",
+  "book": 42,
+  "chapter": 15,
+  "firstVerse": 3,
+  "lastVerse": 7,
+  "questions": [
+   {
+    "prompt": "How many sheep did the man have?",
+    "answer": "A hundred",
+    "wrong": [
+     "Ten",
+     "Seven",
+     "A thousand"
+    ],
+    "verse": 4,
+    "proof": "having an hundred sheep"
+   },
+   {
+    "prompt": "What does he do when he finds it?",
+    "answer": "Lays it on his shoulders, rejoicing",
+    "wrong": [
+     "Scolds it",
+     "Sells it",
+     "Leaves it there"
+    ],
+    "verse": 5,
+    "proof": "he layeth it on his shoulders, rejoicing"
+   },
+   {
+    "prompt": "What brings joy in heaven?",
+    "answer": "One sinner who repents",
+    "wrong": [
+     "A full barn",
+     "A long prayer",
+     "A new temple"
+    ],
+    "verse": 7,
+    "proof": "joy shall be in heaven over one sinner that repenteth"
+   }
+  ]
+ },
+ {
+  "id": "41.4.35-41",
+  "title": "Peace, be still",
+  "book": 41,
+  "chapter": 4,
+  "firstVerse": 35,
+  "lastVerse": 41,
+  "questions": [
+   {
+    "prompt": "Where was Jesus during the storm?",
+    "answer": "Asleep on a pillow",
+    "wrong": [
+     "On the shore",
+     "On a mountain",
+     "Rowing"
+    ],
+    "verse": 38,
+    "proof": "asleep on a pillow"
+   },
+   {
+    "prompt": "What did he say to the sea?",
+    "answer": "Peace, be still",
+    "wrong": [
+     "Rise up",
+     "Come closer",
+     "Turn back"
+    ],
+    "verse": 39,
+    "proof": "Peace, be still"
+   },
+   {
+    "prompt": "What did he ask the disciples?",
+    "answer": "Why are ye so fearful?",
+    "wrong": [
+     "Who are you?",
+     "Where is the boat?",
+     "How far is the shore?"
+    ],
+    "verse": 40,
+    "proof": "Why are ye so fearful?"
+   }
+  ]
+ },
+ {
+  "id": "19.1.1-6",
+  "title": "Like a tree by the water",
+  "book": 19,
+  "chapter": 1,
+  "firstVerse": 1,
+  "lastVerse": 6,
+  "questions": [
+   {
+    "prompt": "What does the blessed person delight in?",
+    "answer": "The law of the Lord",
+    "wrong": [
+     "The seat of the scornful",
+     "The counsel of the ungodly",
+     "A full table"
+    ],
+    "verse": 2,
+    "proof": "his delight is in the law of the LORD"
+   },
+   {
+    "prompt": "What is this person like?",
+    "answer": "A tree planted by rivers of water",
+    "wrong": [
+     "Chaff in the wind",
+     "A house on sand",
+     "A cloud with no rain"
+    ],
+    "verse": 3,
+    "proof": "like a tree planted by the rivers of water"
+   },
+   {
+    "prompt": "What are the ungodly like?",
+    "answer": "Chaff the wind drives away",
+    "wrong": [
+     "Strong cedars",
+     "Deep wells",
+     "Ripe fruit"
+    ],
+    "verse": 4,
+    "proof": "like the chaff which the wind driveth away"
+   }
+  ]
+ },
+ {
+  "id": "42.10.30-37",
+  "title": "The good Samaritan",
+  "book": 42,
+  "chapter": 10,
+  "firstVerse": 30,
+  "lastVerse": 37,
+  "questions": [
+   {
+    "prompt": "Who passed by first without helping?",
+    "answer": "A priest",
+    "wrong": [
+     "A Samaritan",
+     "A soldier",
+     "A shepherd"
+    ],
+    "verse": 31,
+    "proof": "there came down a certain priest that way"
+   },
+   {
+    "prompt": "What did the Samaritan feel when he saw the man?",
+    "answer": "Compassion",
+    "wrong": [
+     "Fear",
+     "Anger",
+     "Disgust"
+    ],
+    "verse": 33,
+    "proof": "he had compassion on him"
+   },
+   {
+    "prompt": "What did Jesus tell the listener to do?",
+    "answer": "Go and do likewise",
+    "wrong": [
+     "Go and rest",
+     "Say nothing",
+     "Build an inn"
+    ],
+    "verse": 37,
+    "proof": "Go, and do thou likewise"
+   }
+  ]
+ },
+ {
+  "id": "24.29.10-13",
+  "title": "Plans for good",
+  "book": 24,
+  "chapter": 29,
+  "firstVerse": 10,
+  "lastVerse": 13,
+  "questions": [
+   {
+    "prompt": "After how many years would God visit them?",
+    "answer": "Seventy",
+    "wrong": [
+     "Seven",
+     "Forty",
+     "Twelve"
+    ],
+    "verse": 10,
+    "proof": "after seventy years be accomplished at Babylon"
+   },
+   {
+    "prompt": "What kind of thoughts does God have toward them?",
+    "answer": "Thoughts of peace",
+    "wrong": [
+     "Thoughts of evil",
+     "No thoughts",
+     "Thoughts of war"
+    ],
+    "verse": 11,
+    "proof": "thoughts of peace, and not of evil"
+   },
+   {
+    "prompt": "How will they find God?",
+    "answer": "By searching with all their heart",
+    "wrong": [
+     "By chance",
+     "By travelling far",
+     "By paying"
+    ],
+    "verse": 13,
+    "proof": "when ye shall search for me with all your heart"
+   }
+  ]
+ },
+ {
+  "id": "33.6.6-8",
+  "title": "What does the Lord require?",
+  "book": 33,
+  "chapter": 6,
+  "firstVerse": 6,
+  "lastVerse": 8,
+  "questions": [
+   {
+    "prompt": "What has God already shown?",
+    "answer": "What is good",
+    "wrong": [
+     "The last day",
+     "Hidden treasure",
+     "The strongest king"
+    ],
+    "verse": 8,
+    "proof": "He hath shewed thee, O man, what is good"
+   },
+   {
+    "prompt": "What are we to love?",
+    "answer": "Mercy",
+    "wrong": [
+     "Power",
+     "Praise",
+     "Sleep"
+    ],
+    "verse": 8,
+    "proof": "to love mercy"
+   },
+   {
+    "prompt": "How should we walk with God?",
+    "answer": "Humbly",
+    "wrong": [
+     "Proudly",
+     "Secretly",
+     "Quickly"
+    ],
+    "verse": 8,
+    "proof": "walk humbly with thy God"
+   }
+  ]
+ },
+ {
+  "id": "47.5.17-21",
+  "title": "A new creature",
+  "book": 47,
+  "chapter": 5,
+  "firstVerse": 17,
+  "lastVerse": 21,
+  "questions": [
+   {
+    "prompt": "What is anyone who is in Christ?",
+    "answer": "A new creature",
+    "wrong": [
+     "A perfect judge",
+     "A lonely traveller",
+     "A hired servant"
+    ],
+    "verse": 17,
+    "proof": "he is a new creature"
+   },
+   {
+    "prompt": "What has passed away?",
+    "answer": "Old things",
+    "wrong": [
+     "The heavens",
+     "All sorrow",
+     "The seasons"
+    ],
+    "verse": 17,
+    "proof": "old things are passed away"
+   },
+   {
+    "prompt": "What are we called in verse 20?",
+    "answer": "Ambassadors for Christ",
+    "wrong": [
+     "Soldiers of Rome",
+     "Kings of the earth",
+     "Builders of walls"
+    ],
+    "verse": 20,
+    "proof": "we are ambassadors for Christ"
+   }
+  ]
+ },
+ {
+  "id": "19.139.1-10",
+  "title": "Search me, O God",
+  "book": 19,
+  "chapter": 139,
+  "firstVerse": 1,
+  "lastVerse": 10,
+  "questions": [
+   {
+    "prompt": "What does God know about David?",
+    "answer": "When he sits and when he rises",
+    "wrong": [
+     "Only his name",
+     "Only his mistakes",
+     "Nothing"
+    ],
+    "verse": 2,
+    "proof": "Thou knowest my downsitting and mine uprising"
+   },
+   {
+    "prompt": "How does David describe this knowledge?",
+    "answer": "Too wonderful for him",
+    "wrong": [
+     "Easy to learn",
+     "Frightening and cruel",
+     "Not important"
+    ],
+    "verse": 6,
+    "proof": "Such knowledge is too wonderful for me"
+   },
+   {
+    "prompt": "What leads him even in the farthest sea?",
+    "answer": "God's hand",
+    "wrong": [
+     "A bright star",
+     "The wind",
+     "A map"
+    ],
+    "verse": 10,
+    "proof": "Even there shall thy hand lead me"
+   }
+  ]
+ },
+ {
+  "id": "66.21.1-5",
+  "title": "I make all things new",
+  "book": 66,
+  "chapter": 21,
+  "firstVerse": 1,
+  "lastVerse": 5,
+  "questions": [
+   {
+    "prompt": "What will God wipe away?",
+    "answer": "All tears",
+    "wrong": [
+     "All names",
+     "All colours",
+     "All books"
+    ],
+    "verse": 4,
+    "proof": "God shall wipe away all tears from their eyes"
+   },
+   {
+    "prompt": "What will there be no more of?",
+    "answer": "Death",
+    "wrong": [
+     "Light",
+     "Singing",
+     "People"
+    ],
+    "verse": 4,
+    "proof": "there shall be no more death"
+   },
+   {
+    "prompt": "What does the one on the throne say?",
+    "answer": "I make all things new",
+    "wrong": [
+     "I am finished",
+     "Build me a house",
+     "Go back"
+    ],
+    "verse": 5,
+    "proof": "Behold, I make all things new"
+   }
+  ]
+ }
+]
