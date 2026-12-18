@@ -55,6 +55,31 @@ account), so tell them first.
       them. Made 2026-12-17 with sample data on build 14, dark appearance, and uploaded to App
       Store Connect the same day. Retake them if a pictured screen changes.
 
+## Build 1.1 (15) — TestFlight
+
+The next version: the World English Bible, reading plans with missing-word questions, and the
+verse tools (several verses at once: highlight, note, save, copy, share as a picture, compare).
+It also has the fix for the reader showing the previous chapter's verses, which build 14 still has.
+
+It is version 1.1, not 1.0, because 1.0 (14) is in review. Once 1.0 is out, Apple takes no more
+builds for it, and this one is meant for the App Store after testing.
+
+- [x] Version 1.1, build 15. Archived from commit `7343c21` plus the version change, and
+      uploaded to App Store Connect on 2026-12-17. Upload succeeded; Apple processes it before
+      it shows in TestFlight. Only warning: from April 2027 uploads need the iOS 27 SDK (Xcode 27).
+- [x] Tests pass: 56 of 56, 2026-12-17.
+- [x] Checked on the iPhone and iPad simulators, 2026-12-17: a year plan day with a
+      missing-word question, the WEB, selecting several verses, each verse tool, and the
+      Highlights, Notes and Saved verses lists.
+- [x] Opens a 1.0 (14) store and keeps its saved verses (`UpgradeTests`).
+- [ ] On a real iPhone from TestFlight: the alarm still rings locked and in silent mode, and a
+      shared verse picture saves to Photos (asks permission once).
+- [ ] Before the App Store: new screenshots (highlights and the share picture), the listing
+      text in [APP_STORE.md](APP_STORE.md) updated for three Bibles, reading plans and verse
+      tools, and [privacy.html](privacy.html) published to ennoic.io (it now lists highlights,
+      notes and plan progress). Privacy answers stay "Data Not Collected": all of it stays on
+      the phone.
+
 ## Signing
 
 Bundle ID `com.gorobale.Scripture-Unlock`, team `98DPKSGQ2P`, automatic signing in Xcode.
