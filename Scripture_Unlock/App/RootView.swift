@@ -22,6 +22,7 @@ struct RootView: View {
             }
         }
         .tint(Theme.accent)
+        .largerTextOnIPad()
         .preferredColorScheme(appearance == "light" ? .light : appearance == "dark" ? .dark : nil)
         .task {
             center.pickUpRing(alarms)       // first, so the check never touches a ringing alarm

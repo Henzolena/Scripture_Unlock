@@ -22,15 +22,28 @@ final class Bible {
         var id: Int { book * 1_000_000 + chapter * 1_000 + number }
     }
 
-    /// Shown wherever the text is quoted.
-    static let translationName = "King James Version"
-    static let translationShortName = "KJV"
-    private let translation = "kjv"
+    /// The translations inside `bible.sqlite`. Both are public domain (see docs/CONTENT.md).
+    enum Translation: String, CaseIterable, Identifiable, Sendable {
+        case bsb, kjv
+
+        /// Where the user's choice is kept. Views read it with `@AppStorage(Translation.storageKey)`.
+        static let storageKey = "bibleTranslation"
+        static let standard = Translation.bsb
+
+        static var current: Translation {
+            UserDefaults.standard.string(forKey: storageKey).flatMap(Translation.init) ?? standard
+        }
+
+        var id: String { rawValue }
+        /// Shown wherever the text is quoted.
+        var name: String { self == .bsb ? "Berean Standard Bible" : "King James Version" }
+        var shortName: String { rawValue.uppercased() }
+    }
 
     private var db: OpaquePointer?
     private(set) var books: [Book] = []
 
-    /// Held in memory (about 4.5 MB) for as long as the app runs. SQLite stops answering if
+    /// Held in memory (about 9 MB) for as long as the app runs. SQLite stops answering if
     /// its file is moved or removed while open, which once left a ringing alarm with no verses.
     private let bytes: UnsafeMutableRawBufferPointer
 
@@ -57,18 +70,19 @@ final class Bible {
 
     func book(_ number: Int) -> Book? { books.first { $0.number == number } }
 
-    func verses(book: Int, chapter: Int, from first: Int = 1, to last: Int = 999) -> [Verse] {
+    func verses(book: Int, chapter: Int, from first: Int = 1, to last: Int = 999,
+                in translation: Translation = .current) -> [Verse] {
         rows("""
             select book, chapter, verse, text from verse
             where translation = ? and book = ? and chapter = ? and verse between ? and ? order by verse
-            """, [translation, book, chapter, first, last]) { Self.verse($0) }
+            """, [translation.rawValue, book, chapter, first, last]) { Self.verse($0) }
     }
 
-    func verses(of passage: Passage) -> [Verse] {
-        verses(book: passage.book, chapter: passage.chapter, from: passage.firstVerse, to: passage.lastVerse)
+    func verses(of passage: Passage, in translation: Translation = .current) -> [Verse] {
+        verses(book: passage.book, chapter: passage.chapter, from: passage.firstVerse, to: passage.lastVerse, in: translation)
     }
 
-    func search(_ text: String, limit: Int = 60) -> [Verse] {
+    func search(_ text: String, limit: Int = 60, in translation: Translation = .current) -> [Verse] {
         let words = text.split(whereSeparator: \.isWhitespace).map(String.init)
         guard !words.isEmpty, text.count >= 3 else { return [] }
         let match = words.map { _ in "text like ? escape '\\'" }.joined(separator: " and ")
@@ -78,7 +92,7 @@ final class Bible {
                 .replacingOccurrences(of: "_", with: "\\_") + "%"
         }
         return rows("select book, chapter, verse, text from verse where translation = ? and \(match) order by book, chapter, verse limit \(limit)",
-                    [translation] + patterns) { Self.verse($0) }
+                    [translation.rawValue] + patterns) { Self.verse($0) }
     }
 
     func reference(book: Int, chapter: Int, first: Int? = nil, last: Int? = nil) -> String {

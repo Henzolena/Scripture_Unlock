@@ -31,5 +31,6 @@ xcodebuild test -project Scripture_Unlock.xcodeproj -scheme Scripture_Unlock -de
 | [docs/REMOVED.md](docs/REMOVED.md) | Features taken out, and how to get their code back |
 | [docs/RELEASE.md](docs/RELEASE.md) | What to check before TestFlight and the App Store |
 | [docs/APP_STORE.md](docs/APP_STORE.md) | The App Store text, privacy answers and notes for App Review |
+| [docs/NIV_LICENCE.md](docs/NIV_LICENCE.md) | How to apply for an NIV licence, and what to change in the app once it arrives |
 
 This repository is public. Never put account emails, keys or passwords in it.

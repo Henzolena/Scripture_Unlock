@@ -25,7 +25,77 @@ extension View {
 
     /// Page colour and a comfortable width on iPad.
     func page() -> some View {
-        frame(maxWidth: 640).frame(maxWidth: .infinity).background(Theme.background.ignoresSafeArea())
+        frame(maxWidth: Layout.pageWidth).frame(maxWidth: .infinity).background(Theme.background.ignoresSafeArea())
+    }
+
+    /// Lists keep the same width as pages on iPad, centred, while still scrolling edge to edge.
+    func readableList() -> some View { modifier(ReadableList()) }
+
+    /// On iPad the big title would sit at the far left, away from the centred page,
+    /// so it moves into the top bar there.
+    func screenTitle(_ title: String) -> some View { modifier(ScreenTitle(title: title)) }
+
+    /// Larger text on iPad, where the standard size looks lost on a big screen.
+    func largerTextOnIPad() -> some View { modifier(LargerTextOnIPad()) }
+
+    /// Bible text: serif, with more room between lines on iPad.
+    func verseStyle() -> some View { modifier(VerseStyle()) }
+}
+
+enum Layout {
+    static let pageWidth: CGFloat = 800
+}
+
+private struct ReadableList: ViewModifier {
+    @State private var width: CGFloat = 0
+
+    /// On a phone the list keeps its standard margins; only wider screens are changed.
+    func body(content: Content) -> some View {
+        Group {
+            if width > Layout.pageWidth + 40 {
+                content.contentMargins(.horizontal, (width - Layout.pageWidth) / 2, for: .scrollContent)
+            } else {
+                content
+            }
+        }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+    }
+}
+
+private struct ScreenTitle: ViewModifier {
+    let title: String
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    func body(content: Content) -> some View {
+        content
+            .navigationTitle(title)
+            .navigationBarTitleDisplayMode(sizeClass == .regular ? .inline : .automatic)
+    }
+}
+
+private struct VerseStyle: ViewModifier {
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    func body(content: Content) -> some View {
+        content
+            .font(sizeClass == .regular ? .title2 : .title3)
+            .fontDesign(.serif)
+            .lineSpacing(sizeClass == .regular ? 12 : 6)
+    }
+}
+
+/// Space between verses: more on iPad, so each one stands on its own.
+struct VerseSpacing {
+    static func of(_ sizeClass: UserInterfaceSizeClass?) -> CGFloat { sizeClass == .regular ? 26 : 14 }
+}
+
+private struct LargerTextOnIPad: ViewModifier {
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.dynamicTypeSize) private var size
+
+    /// Never smaller than the size the person chose in Settings.
+    func body(content: Content) -> some View {
+        content.dynamicTypeSize(sizeClass == .regular ? max(size, .xxxLarge) : size)
     }
 }
 
@@ -60,14 +130,13 @@ extension Bible.Verse {
 struct VerseText: View {
     let verses: [Bible.Verse]
     var highlight: Int?
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: VerseSpacing.of(sizeClass)) {
             ForEach(verses) { verse in
                 verse.numbered()
-                    .font(.title3)
-                    .fontDesign(.serif)
-                    .lineSpacing(6)
+                    .verseStyle()
                     .padding(highlight == verse.number ? 12 : 0)
                     .background(highlight == verse.number ? Theme.gold.opacity(0.22) : .clear, in: .rect(cornerRadius: 12))
                     .accessibilityLabel("Verse \(verse.number). \(verse.text)")

@@ -38,6 +38,7 @@ struct AlarmsView: View {
             }
         }
         .scrollContentBackground(.hidden)
+        .readableList()
         .background(Theme.background)
         .overlay {
             if alarms.isEmpty {
@@ -52,8 +53,8 @@ struct AlarmsView: View {
         }
         .navigationTitle("Alarms")
         .toolbar { Button("Add alarm", systemImage: "plus") { adding = true } }
-        .sheet(isPresented: $adding) { AlarmEditor(alarm: nil) }
-        .sheet(item: $editing) { AlarmEditor(alarm: $0) }
+        .sheet(isPresented: $adding) { AlarmEditor(alarm: nil).largerTextOnIPad() }
+        .sheet(item: $editing) { AlarmEditor(alarm: $0).largerTextOnIPad() }
     }
 
     private func row(_ alarm: Alarm) -> some View {

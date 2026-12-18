@@ -8,6 +8,7 @@ struct RingingView: View {
     @State private var sound: AlarmSound
     @State private var isReading = false
     @State private var askToStop = false
+    @ScaledMetric(relativeTo: .largeTitle) private var clockSize = 76.0
 
     init(alarm: Alarm) {
         self.alarm = alarm
@@ -34,7 +35,7 @@ struct RingingView: View {
             Spacer()
             TimelineView(.everyMinute) { timeline in
                 Text(timeline.date, format: .dateTime.hour().minute())
-                    .font(.system(size: 76, weight: .light)).minimumScaleFactor(0.5).lineLimit(1)
+                    .font(.system(size: clockSize, weight: .light)).minimumScaleFactor(0.5).lineLimit(1)
             }
             Text(Calendar.current.component(.hour, from: Date()) < 12 ? "Good morning" : "Time to read")
                 .font(.title).fontDesign(.serif)
@@ -58,7 +59,7 @@ struct RingingView: View {
                 }
         }
         .padding(24)
-        .frame(maxWidth: 560)
+        .frame(maxWidth: 680)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .foregroundStyle(.white)
         .background(LinearGradient(colors: [Theme.navy, Theme.night], startPoint: .top, endPoint: .bottom).ignoresSafeArea())

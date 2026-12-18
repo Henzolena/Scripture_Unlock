@@ -26,7 +26,7 @@ questions, and the day begins.
 **Keywords (100)**
 
 ```
-bible,alarm,devotional,scripture,kjv,morning,verse,daily,reading,christian,prayer,quiet time
+bible,alarm,devotional,scripture,bsb,kjv,morning,verse,daily,reading,christian,prayer,quiet time
 ```
 
 **Description**
@@ -47,8 +47,9 @@ Built on Apple's alarm system, so it rings in silent mode and through Focus, lik
 Clock app. Snooze if you need to. Choose from ten alarm sounds.
 
 THE WHOLE BIBLE, OFFLINE
-The full King James Version is inside the app. Read any chapter, save the verses that
-speak to you, and come back to them later.
+The whole Bible is inside the app, in the Berean Standard Bible, a clear modern
+translation, or the King James Version. Read any chapter, save the verses that speak to
+you, and come back to them later.
 
 SEE YOUR DAYS ADD UP
 Each day you read is marked on your week, and your days in a row are counted.

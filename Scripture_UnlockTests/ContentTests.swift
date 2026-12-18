@@ -4,12 +4,20 @@ import Testing
 
 @MainActor
 struct ContentTests {
-    @Test func wholeBibleIsInTheApp() {
+    /// The BSB leaves 16 disputed verses out (Matthew 17:21 and others), as most modern Bibles do.
+    @Test(arguments: [(Bible.Translation.kjv, 31_102), (.bsb, 31_086)])
+    func wholeBibleIsInTheApp(translation: Bible.Translation, verses: Int) {
         #expect(Bible.shared.books.count == 66)
         let total = Bible.shared.books.reduce(0) { sum, book in
-            sum + (1...book.chapters).reduce(0) { $0 + Bible.shared.verses(book: book.number, chapter: $1).count }
+            sum + (1...book.chapters).reduce(0) { $0 + Bible.shared.verses(book: book.number, chapter: $1, in: translation).count }
         }
-        #expect(total == 31_102)
+        #expect(total == verses)
+    }
+
+    @Test func bsbIsTheDefault() {
+        #expect(Bible.Translation.standard == .bsb)
+        #expect(Bible.Translation.bsb.name == "Berean Standard Bible")
+        #expect(Bible.Translation.kjv.shortName == "KJV")
     }
 
     /// An alarm once showed no verses because the file was replaced while the app was open.
@@ -18,11 +26,17 @@ struct ContentTests {
         try FileManager.default.copyItem(at: #require(Bundle.main.url(forResource: "bible", withExtension: "sqlite")), to: copy)
         let bible = Bible(file: copy)
         try FileManager.default.removeItem(at: copy)
-        #expect(bible.verses(book: 49, chapter: 6, from: 10, to: 17).count == 8)
+        #expect(bible.verses(book: 49, chapter: 6, from: 10, to: 17, in: .bsb).count == 8)
     }
 
     @Test func knownVersesAreInTheRightPlace() {
-        func text(_ b: Int, _ c: Int, _ v: Int) -> String { Bible.shared.verses(book: b, chapter: c, from: v, to: v).first?.text ?? "" }
+        func text(_ b: Int, _ c: Int, _ v: Int, _ t: Bible.Translation = .kjv) -> String {
+            Bible.shared.verses(book: b, chapter: c, from: v, to: v, in: t).first?.text ?? ""
+        }
+        #expect(text(43, 3, 16, .bsb).hasPrefix("For God so loved the world that He gave His one and only Son"))
+        #expect(text(19, 23, 1, .bsb).contains("The LORD is my shepherd"))
+        #expect(text(66, 22, 21, .bsb).hasPrefix("The grace of the Lord Jesus"))
+        #expect(text(40, 17, 21, .bsb).isEmpty)
         #expect(text(43, 3, 16).hasPrefix("For God so loved the world"))
         #expect(text(40, 2, 16).hasPrefix("Then Herod"))
         #expect(text(41, 4, 40).contains("Why are ye so fearful?"))
@@ -33,11 +47,14 @@ struct ContentTests {
     @Test func everyAnswerIsProvenByItsVerse() {
         #expect(PassageLibrary.all.count == 30)
         for passage in PassageLibrary.all {
-            let verses = Bible.shared.verses(of: passage)
-            #expect(verses.count == passage.lastVerse - passage.firstVerse + 1)
+            let bsb = Bible.shared.verses(of: passage, in: .bsb)
+            let kjv = Bible.shared.verses(of: passage, in: .kjv)
+            #expect(bsb.count == passage.lastVerse - passage.firstVerse + 1)
+            #expect(kjv.count == bsb.count)
             #expect(passage.questions.count == 3)
             for question in passage.questions {
-                #expect(verses.first { $0.number == question.verse }?.text.contains(question.proof) == true, "\(question.prompt)")
+                #expect(bsb.first { $0.number == question.verse }?.text.contains(question.proof) == true, "\(question.prompt)")
+                #expect(kjv.first { $0.number == question.verse }?.text.contains(question.kjvProof) == true, "\(question.prompt)")
                 #expect(Set(question.wrong + [question.answer]).count == 4)
             }
         }
@@ -53,7 +70,8 @@ struct ContentTests {
     }
 
     @Test func searchFindsVersesAndIgnoresSymbols() {
-        #expect(Bible.shared.search("loved the world").contains { $0.book == 43 && $0.chapter == 3 && $0.number == 16 })
+        #expect(Bible.shared.search("loved the world", in: .bsb).contains { $0.book == 43 && $0.chapter == 3 && $0.number == 16 })
+        #expect(Bible.shared.search("loved the world", in: .kjv).contains { $0.book == 43 && $0.chapter == 3 && $0.number == 16 })
         #expect(Bible.shared.search("%%%").isEmpty)
         #expect(Bible.shared.search("'; drop table verse").isEmpty)
         #expect(Bible.shared.search("ab").isEmpty)

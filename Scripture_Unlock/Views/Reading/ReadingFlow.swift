@@ -48,7 +48,7 @@ struct ReadingFlow: View {
     }
 
     private var reading: some View {
-        page(title: passage.title, subtitle: "\(Bible.shared.reference(passage)) (\(Bible.translationShortName))") {
+        page(title: passage.title, subtitle: "\(Bible.shared.reference(passage)) (\(Bible.Translation.current.shortName))") {
             VerseText(verses: verses)
         } button: {
             MainButton(title: "I've read it") { stage = .questions }

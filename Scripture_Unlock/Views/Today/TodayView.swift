@@ -24,10 +24,10 @@ struct TodayView: View {
                 .page()
             }
             .background(Theme.background)
-            .navigationTitle("Today")
+            .screenTitle("Today")
         }
         .fullScreenCover(item: $reading) { passage in
-            ReadingFlow(passage: passage, questionCount: 2) { reading = nil }
+            ReadingFlow(passage: passage, questionCount: 2) { reading = nil }.largerTextOnIPad()
         }
     }
 

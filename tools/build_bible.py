@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Build the offline Bible that ships inside the app.
 
-Input : english.json from the Ethiopian-Bible-Api project (King James Version,
-        public domain), shaped {"books": [{"number": 1, "chapters": [[verse, ...]]}]}
+Two translations, both public domain:
+  kjv  King James Version, from english.json in the Ethiopian-Bible-Api project,
+       shaped {"books": [{"number": 1, "chapters": [[verse, ...]]}]}
+  bsb  Berean Standard Bible, the default. bsb.txt from https://bereanbible.com/bsb.txt
+       (read 2026-12-17): three header lines, then "Genesis 1:1<TAB>text" per verse.
 Output: Scripture_Unlock/Resources/Bible/bible.sqlite
 
-Usage : python3 tools/build_bible.py <path to english.json>
+Usage : python3 tools/build_bible.py <path to english.json> <path to bsb.txt>
 
 The source drops or splits verses in some chapters (Matthew 2:16 is missing, for example)
 and leaves margin notes in others. `kjv_repairs.json` replaces those chapters with the
@@ -51,7 +54,26 @@ def clean(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
-def main(source):
+def add_bsb(db, path):
+    """BSB leaves 16 disputed verses empty (Matthew 17:21 and others), as most modern Bibles
+    do. They get no row, so the reader skips that number."""
+    names = {name: number for number, name in enumerate(book_names(), 1)}
+    names["Psalm"] = names["Psalms"]
+    lines = pathlib.Path(path).read_text(encoding="utf-8-sig").splitlines()
+    assert lines[2].startswith("Verse\t"), lines[2]
+    seen = 0
+    for line in lines[3:]:
+        ref, _, text = line.partition("\t")
+        m = re.fullmatch(r"(.+) (\d+):(\d+)", ref)
+        seen += 1
+        text = re.sub(r"\s+", " ", text).strip()
+        if text:
+            db.execute("insert into verse values('bsb',?,?,?,?)",
+                       (names[m.group(1)], int(m.group(2)), int(m.group(3)), text))
+    assert seen == 31102, f"bsb.txt should list 31,102 verses, found {seen}"
+
+
+def main(source, bsb):
     root = pathlib.Path(__file__).resolve().parent.parent
     target = root / "Scripture_Unlock/Resources/Bible/bible.sqlite"
     target.unlink(missing_ok=True)
@@ -72,12 +94,14 @@ def main(source):
                 text = clean(text)
                 assert text, (name, c, v)
                 db.execute("insert into verse values('kjv',?,?,?,?)", (book["number"], c, v, text))
+    add_bsb(db, bsb)
     db.commit()
-    total = db.execute("select count(*) from verse").fetchone()[0]
-    assert total == 31102, f"the King James Version has 31,102 verses, found {total}"
+    count = dict(db.execute("select translation, count(*) from verse group by translation"))
+    assert count["kjv"] == 31102, f"the King James Version has 31,102 verses, found {count['kjv']}"
+    assert count["bsb"] == 31086, f"the BSB has 31,086 verses with text, found {count['bsb']}"
     db.execute("vacuum")
-    print("verses:", db.execute("select count(*) from verse").fetchone()[0], "->", target)
+    print("verses:", count, "->", target)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2])

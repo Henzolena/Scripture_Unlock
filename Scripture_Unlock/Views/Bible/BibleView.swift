@@ -19,8 +19,9 @@ struct BibleView: View {
                 if search.isEmpty { library } else { found }
             }
             .scrollContentBackground(.hidden)
+            .readableList()
             .background(Theme.background)
-            .navigationTitle("Bible")
+            .screenTitle("Bible")
             .searchable(text: $search, prompt: "Search the Bible")
             .task(id: search) {
                 try? await Task.sleep(for: .milliseconds(250))

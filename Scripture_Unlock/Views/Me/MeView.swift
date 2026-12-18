@@ -8,6 +8,7 @@ struct MeView: View {
     @Query private var entries: [StreakEntry]
     @Query private var saved: [SavedVerse]
     @AppStorage("appearance") private var appearance = "system"
+    @AppStorage(Bible.Translation.storageKey) private var translation = Bible.Translation.standard
 
     private var readDays: [Date] { entries.filter { $0.dismissedAt != nil }.map(\.date) }
 
@@ -32,6 +33,9 @@ struct MeView: View {
                     }
 
                     Section("Settings") {
+                        Picker(selection: $translation) {
+                            ForEach(Bible.Translation.allCases) { Text("\($0.name) (\($0.shortName))").tag($0) }
+                        } label: { Label("Bible", systemImage: "book") }
                         Picker(selection: $appearance) {
                             Text("Same as device").tag("system")
                             Text("Light").tag("light")
@@ -51,8 +55,9 @@ struct MeView: View {
                 .listRowBackground(Theme.card)
             }
             .scrollContentBackground(.hidden)
+            .readableList()
             .background(Theme.background)
-            .navigationTitle("Me")
+            .screenTitle("Me")
         }
     }
 
@@ -69,16 +74,27 @@ struct MeView: View {
 struct SavedVersesView: View {
     @Environment(\.modelContext) private var context
     @Query(sort: \SavedVerse.savedAt, order: .reverse) private var saved: [SavedVerse]
+    @AppStorage(Bible.Translation.storageKey) private var translation = Bible.Translation.standard
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    /// A few verses (Matthew 17:21 and others) have no BSB text, so those fall back to the KJV.
+    private func text(of item: SavedVerse) -> Bible.Verse? {
+        Bible.shared.verses(book: item.book, chapter: item.chapter, from: item.verse, to: item.verse, in: translation).first
+            ?? Bible.shared.verses(book: item.book, chapter: item.chapter, from: item.verse, to: item.verse, in: .kjv).first
+    }
 
     var body: some View {
         List {
             ForEach(saved) { item in
-                if let verse = Bible.shared.verses(book: item.book, chapter: item.chapter, from: item.verse, to: item.verse).first {
+                if let verse = text(of: item) {
                     NavigationLink { ReaderView(book: item.book, chapter: item.chapter, verse: item.verse) } label: {
-                        VStack(alignment: .leading, spacing: 4) {
+                        VStack(alignment: .leading, spacing: sizeClass == .regular ? 8 : 4) {
                             Text(Bible.shared.reference(verse)).font(.subheadline.bold()).foregroundStyle(Theme.goldText)
                             Text(verse.text).fontDesign(.serif)
+                                .font(sizeClass == .regular ? .title3 : .body)
+                                .lineSpacing(sizeClass == .regular ? 6 : 0)
                         }
+                        .padding(.vertical, sizeClass == .regular ? 14 : 2)
                     }
                 }
             }
@@ -86,6 +102,7 @@ struct SavedVersesView: View {
             .listRowBackground(Theme.card)
         }
         .scrollContentBackground(.hidden)
+        .readableList()
         .background(Theme.background)
         .overlay {
             if saved.isEmpty {

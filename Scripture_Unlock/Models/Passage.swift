@@ -14,9 +14,10 @@ nonisolated struct Passage: Codable, Identifiable, Hashable, Sendable {
         let prompt: String
         let answer: String
         let wrong: [String]
-        /// The verse that holds the answer, and the exact words that prove it.
+        /// The verse that holds the answer, and the exact words that prove it in the BSB and the KJV.
         let verse: Int
         let proof: String
+        let kjvProof: String
     }
 }
 

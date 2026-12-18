@@ -9,14 +9,15 @@
   "questions": [
    {
     "prompt": "What does the shepherd lead him beside?",
-    "answer": "Still waters",
+    "answer": "Calm waters",
     "wrong": [
      "A great city",
      "A high wall",
      "An open gate"
     ],
     "verse": 2,
-    "proof": "beside the still waters"
+    "proof": "beside quiet waters",
+    "kjvProof": "beside the still waters"
    },
    {
     "prompt": "Why does the writer fear no evil?",
@@ -27,7 +28,8 @@
      "He knows the way"
     ],
     "verse": 4,
-    "proof": "for thou art with me"
+    "proof": "for You are with me",
+    "kjvProof": "for thou art with me"
    },
    {
     "prompt": "What follows him all the days of his life?",
@@ -38,7 +40,8 @@
      "Songs and dancing"
     ],
     "verse": 6,
-    "proof": "goodness and mercy shall follow me"
+    "proof": "goodness and mercy will follow me",
+    "kjvProof": "goodness and mercy shall follow me"
    }
   ]
  },
@@ -52,17 +55,18 @@
   "questions": [
    {
     "prompt": "Why are we not consumed?",
-    "answer": "Because of the Lord's mercies",
+    "answer": "The Lord's mercies never fail",
     "wrong": [
-     "Because we are strong",
-     "Because we worked hard",
-     "Because enemies left"
+     "We are strong",
+     "We worked hard",
+     "Our enemies left"
     ],
     "verse": 22,
-    "proof": "It is of the LORD'S mercies that we are not consumed"
+    "proof": "we are not consumed, for His mercies never fail",
+    "kjvProof": "It is of the LORD'S mercies that we are not consumed"
    },
    {
-    "prompt": "How often are his compassions new?",
+    "prompt": "How often are his mercies new?",
     "answer": "Every morning",
     "wrong": [
      "Every year",
@@ -70,18 +74,20 @@
      "Once in a lifetime"
     ],
     "verse": 23,
-    "proof": "They are new every morning"
+    "proof": "They are new every morning",
+    "kjvProof": "They are new every morning"
    },
    {
     "prompt": "What is good for a person to do?",
-    "answer": "Hope and quietly wait",
+    "answer": "Wait quietly for the Lord",
     "wrong": [
      "Hurry and worry",
      "Argue and complain",
      "Hide and forget"
     ],
     "verse": 26,
-    "proof": "hope and quietly wait for the salvation of the LORD"
+    "proof": "It is good to wait quietly for the salvation of the LORD",
+    "kjvProof": "hope and quietly wait for the salvation of the LORD"
    }
   ]
  },
@@ -95,14 +101,15 @@
   "questions": [
    {
     "prompt": "When did Jesus get up?",
-    "answer": "A great while before day",
+    "answer": "Early, while it was still dark",
     "wrong": [
      "At noon",
      "After sunset",
      "When the disciples woke him"
     ],
     "verse": 35,
-    "proof": "a great while before day"
+    "proof": "while it was still dark, Jesus got up",
+    "kjvProof": "a great while before day"
    },
    {
     "prompt": "What did he do in the solitary place?",
@@ -113,18 +120,20 @@
      "He fished"
     ],
     "verse": 35,
-    "proof": "and there prayed"
+    "proof": "to a solitary place to pray",
+    "kjvProof": "and there prayed"
    },
    {
     "prompt": "What did he say he came to do?",
-    "answer": "Preach in the next towns",
+    "answer": "Preach in the nearby towns",
     "wrong": [
      "Rest for a season",
      "Return to Nazareth",
      "Meet the governor"
     ],
     "verse": 38,
-    "proof": "Let us go into the next towns, that I may preach there also"
+    "proof": "Let us go on to the neighboring towns so I can preach there as well",
+    "kjvProof": "Let us go into the next towns, that I may preach there also"
    }
   ]
  },
@@ -145,7 +154,8 @@
      "The king"
     ],
     "verse": 26,
-    "proof": "your heavenly Father feedeth them"
+    "proof": "your heavenly Father feeds them",
+    "kjvProof": "your heavenly Father feedeth them"
    },
    {
     "prompt": "Whose glory did not match the lilies?",
@@ -156,7 +166,8 @@
      "Moses'"
     ],
     "verse": 29,
-    "proof": "Solomon in all his glory was not arrayed like one of these"
+    "proof": "not even Solomon in all his glory was adorned like one of these",
+    "kjvProof": "Solomon in all his glory was not arrayed like one of these"
    },
    {
     "prompt": "What should we seek first?",
@@ -167,7 +178,8 @@
      "A good name"
     ],
     "verse": 33,
-    "proof": "seek ye first the kingdom of God"
+    "proof": "seek first the kingdom of God",
+    "kjvProof": "seek ye first the kingdom of God"
    }
   ]
  },
@@ -181,28 +193,30 @@
   "questions": [
    {
     "prompt": "What does the everlasting God never do?",
-    "answer": "Faint or grow weary",
+    "answer": "Grow tired or weary",
     "wrong": [
      "Speak",
      "Listen",
      "Create"
     ],
     "verse": 28,
-    "proof": "fainteth not, neither is weary"
+    "proof": "He will not grow tired or weary",
+    "kjvProof": "fainteth not, neither is weary"
    },
    {
-    "prompt": "Who gets renewed strength?",
-    "answer": "Those who wait upon the Lord",
+    "prompt": "Who will renew their strength?",
+    "answer": "Those who wait on the Lord",
     "wrong": [
      "The fastest runners",
      "The youngest",
      "The richest"
     ],
     "verse": 31,
-    "proof": "they that wait upon the LORD shall renew their strength"
+    "proof": "those who wait upon the LORD will renew their strength",
+    "kjvProof": "they that wait upon the LORD shall renew their strength"
    },
    {
-    "prompt": "They shall mount up with wings like what?",
+    "prompt": "They will mount up with wings like what?",
     "answer": "Eagles",
     "wrong": [
      "Doves",
@@ -210,7 +224,8 @@
      "Sparrows"
     ],
     "verse": 31,
-    "proof": "mount up with wings as eagles"
+    "proof": "mount up with wings like eagles",
+    "kjvProof": "mount up with wings as eagles"
    }
   ]
  },
@@ -231,7 +246,8 @@
      "Travel"
     ],
     "verse": 4,
-    "proof": "Rejoice in the Lord alway"
+    "proof": "Rejoice in the Lord always",
+    "kjvProof": "Rejoice in the Lord alway"
    },
    {
     "prompt": "What should we bring to God in prayer?",
@@ -242,10 +258,11 @@
      "Nothing at all"
     ],
     "verse": 6,
-    "proof": "with thanksgiving let your requests be made known unto God"
+    "proof": "with thanksgiving, present your requests to God",
+    "kjvProof": "with thanksgiving let your requests be made known unto God"
    },
    {
-    "prompt": "What will keep our hearts and minds?",
+    "prompt": "What will guard our hearts and minds?",
     "answer": "The peace of God",
     "wrong": [
      "A strong will",
@@ -253,7 +270,8 @@
      "Good advice"
     ],
     "verse": 7,
-    "proof": "the peace of God, which passeth all understanding"
+    "proof": "the peace of God, which surpasses all understanding",
+    "kjvProof": "the peace of God, which passeth all understanding"
    }
   ]
  },
@@ -266,7 +284,7 @@
   "lastVerse": 9,
   "questions": [
    {
-    "prompt": "How often should he meditate on the book of the law?",
+    "prompt": "How often should he meditate on the Book of the Law?",
     "answer": "Day and night",
     "wrong": [
      "Once a week",
@@ -274,7 +292,8 @@
      "Once a year"
     ],
     "verse": 8,
-    "proof": "thou shalt meditate therein day and night"
+    "proof": "meditate on it day and night",
+    "kjvProof": "thou shalt meditate therein day and night"
    },
    {
     "prompt": "What was he told not to turn from?",
@@ -285,7 +304,8 @@
      "His tent"
     ],
     "verse": 7,
-    "proof": "turn not from it to the right hand or to the left"
+    "proof": "Do not turn from it to the right or to the left",
+    "kjvProof": "turn not from it to the right hand or to the left"
    },
    {
     "prompt": "Why should he not be afraid?",
@@ -296,7 +316,8 @@
      "The land was empty"
     ],
     "verse": 9,
-    "proof": "the LORD thy God is with thee whithersoever thou goest"
+    "proof": "the LORD your God is with you wherever you go",
+    "kjvProof": "the LORD thy God is with thee whithersoever thou goest"
    }
   ]
  },
@@ -310,17 +331,18 @@
   "questions": [
    {
     "prompt": "Where does help come from?",
-    "answer": "The Lord, who made heaven and earth",
+    "answer": "The Lord, the Maker of heaven and earth",
     "wrong": [
      "The hills",
      "The king",
      "Strong friends"
     ],
     "verse": 2,
-    "proof": "My help cometh from the LORD, which made heaven and earth"
+    "proof": "My help comes from the LORD, the Maker of heaven and earth",
+    "kjvProof": "My help cometh from the LORD, which made heaven and earth"
    },
    {
-    "prompt": "What will the one who keeps Israel never do?",
+    "prompt": "What will the Protector of Israel never do?",
     "answer": "Slumber or sleep",
     "wrong": [
      "Speak",
@@ -328,18 +350,20 @@
      "Forgive"
     ],
     "verse": 4,
-    "proof": "shall neither slumber nor sleep"
+    "proof": "will neither slumber nor sleep",
+    "kjvProof": "shall neither slumber nor sleep"
    },
    {
-    "prompt": "For how long will the Lord keep you?",
-    "answer": "For evermore",
+    "prompt": "For how long will the Lord watch over you?",
+    "answer": "Forevermore",
     "wrong": [
      "Until evening",
      "For seven years",
      "Until harvest"
     ],
     "verse": 8,
-    "proof": "even for evermore"
+    "proof": "both now and forevermore",
+    "kjvProof": "even for evermore"
    }
   ]
  },
@@ -353,14 +377,15 @@
   "questions": [
    {
     "prompt": "What did God give because he loved the world?",
-    "answer": "His only begotten Son",
+    "answer": "His one and only Son",
     "wrong": [
      "A new law",
      "A great prophet's staff",
      "A golden crown"
     ],
     "verse": 16,
-    "proof": "he gave his only begotten Son"
+    "proof": "He gave His one and only Son",
+    "kjvProof": "he gave his only begotten Son"
    },
    {
     "prompt": "Why did God send his Son into the world?",
@@ -371,10 +396,11 @@
      "To build a temple"
     ],
     "verse": 17,
-    "proof": "that the world through him might be saved"
+    "proof": "to save the world through Him",
+    "kjvProof": "that the world through him might be saved"
    },
    {
-    "prompt": "What did people love instead of light?",
+    "prompt": "What did people love instead of the light?",
     "answer": "Darkness",
     "wrong": [
      "Money",
@@ -382,7 +408,8 @@
      "Travel"
     ],
     "verse": 19,
-    "proof": "men loved darkness rather than light"
+    "proof": "men loved the darkness rather than the Light",
+    "kjvProof": "men loved darkness rather than light"
    }
   ]
  },
@@ -403,7 +430,8 @@
      "Barely survivors"
     ],
     "verse": 37,
-    "proof": "we are more than conquerors through him that loved us"
+    "proof": "more than conquerors through Him who loved us",
+    "kjvProof": "we are more than conquerors through him that loved us"
    },
    {
     "prompt": "What can separate us from God's love?",
@@ -411,10 +439,11 @@
     "wrong": [
      "Death",
      "Angels",
-     "Things to come"
+     "The future"
     ],
     "verse": 39,
-    "proof": "shall be able to separate us from the love of God"
+    "proof": "nor anything else in all creation, will be able to separate us from the love of God",
+    "kjvProof": "shall be able to separate us from the love of God"
    },
    {
     "prompt": "Where is this love of God found?",
@@ -425,7 +454,8 @@
      "In old songs"
     ],
     "verse": 39,
-    "proof": "which is in Christ Jesus our Lord"
+    "proof": "in Christ Jesus our Lord",
+    "kjvProof": "which is in Christ Jesus our Lord"
    }
   ]
  },
@@ -438,26 +468,28 @@
   "lastVerse": 8,
   "questions": [
    {
-    "prompt": "Which word describes charity, or love?",
+    "prompt": "Which word describes love?",
     "answer": "Kind",
     "wrong": [
      "Proud",
      "Jealous",
-     "Easily provoked"
+     "Easily angered"
     ],
     "verse": 4,
-    "proof": "Charity suffereth long, and is kind"
+    "proof": "love is kind",
+    "kjvProof": "Charity suffereth long, and is kind"
    },
    {
     "prompt": "What does love rejoice in?",
     "answer": "The truth",
     "wrong": [
      "Winning",
-     "Iniquity",
+     "Evil",
      "Praise"
     ],
     "verse": 6,
-    "proof": "rejoiceth in the truth"
+    "proof": "rejoices in the truth",
+    "kjvProof": "rejoiceth in the truth"
    },
    {
     "prompt": "What does love never do?",
@@ -468,7 +500,8 @@
      "Believe"
     ],
     "verse": 8,
-    "proof": "Charity never faileth"
+    "proof": "Love never fails",
+    "kjvProof": "Charity never faileth"
    }
   ]
  },
@@ -489,29 +522,32 @@
      "Wise counsel"
     ],
     "verse": 5,
-    "proof": "lean not unto thine own understanding"
+    "proof": "lean not on your own understanding",
+    "kjvProof": "lean not unto thine own understanding"
    },
    {
-    "prompt": "What happens when we acknowledge God?",
-    "answer": "He directs our paths",
+    "prompt": "What happens when we acknowledge God in all our ways?",
+    "answer": "He guides our paths",
     "wrong": [
      "We never work again",
      "We become famous",
      "The road gets longer"
     ],
     "verse": 6,
-    "proof": "he shall direct thy paths"
+    "proof": "He will make your paths straight",
+    "kjvProof": "he shall direct thy paths"
    },
    {
-    "prompt": "Where should mercy and truth be written?",
-    "answer": "On the table of the heart",
+    "prompt": "Where should love and faithfulness be written?",
+    "answer": "On the tablet of the heart",
     "wrong": [
      "On the city gate",
      "On a stone wall",
      "On a scroll"
     ],
     "verse": 3,
-    "proof": "write them upon the table of thine heart"
+    "proof": "write them on the tablet of your heart",
+    "kjvProof": "write them upon the table of thine heart"
    }
   ]
  },
@@ -525,14 +561,15 @@
   "questions": [
    {
     "prompt": "Who is invited to come?",
-    "answer": "All who labour and are heavy laden",
+    "answer": "All who are weary and burdened",
     "wrong": [
      "Only the wise",
      "Only the strong",
      "Only the priests"
     ],
     "verse": 28,
-    "proof": "Come unto me, all ye that labour and are heavy laden"
+    "proof": "Come to Me, all you who are weary and burdened",
+    "kjvProof": "Come unto me, all ye that labour and are heavy laden"
    },
    {
     "prompt": "What does Jesus promise them?",
@@ -543,7 +580,8 @@
      "A throne"
     ],
     "verse": 28,
-    "proof": "I will give you rest"
+    "proof": "I will give you rest",
+    "kjvProof": "I will give you rest"
    },
    {
     "prompt": "How does he describe his burden?",
@@ -554,7 +592,8 @@
      "Unfair"
     ],
     "verse": 30,
-    "proof": "my burden is light"
+    "proof": "My burden is light",
+    "kjvProof": "my burden is light"
    }
   ]
  },
@@ -575,7 +614,8 @@
      "Stone"
     ],
     "verse": 7,
-    "proof": "I shall be whiter than snow"
+    "proof": "whiter than snow",
+    "kjvProof": "I shall be whiter than snow"
    },
    {
     "prompt": "What does he ask God to create in him?",
@@ -586,7 +626,8 @@
      "A new name"
     ],
     "verse": 10,
-    "proof": "Create in me a clean heart, O God"
+    "proof": "Create in me a clean heart",
+    "kjvProof": "Create in me a clean heart, O God"
    },
    {
     "prompt": "What does he ask God to restore?",
@@ -597,7 +638,8 @@
      "His youth"
     ],
     "verse": 12,
-    "proof": "Restore unto me the joy of thy salvation"
+    "proof": "Restore to me the joy of Your salvation",
+    "kjvProof": "Restore unto me the joy of thy salvation"
    }
   ]
  },
@@ -618,21 +660,23 @@
      "The sand of the sea"
     ],
     "verse": 13,
-    "proof": "Ye are the salt of the earth"
+    "proof": "You are the salt of the earth",
+    "kjvProof": "Ye are the salt of the earth"
    },
    {
-    "prompt": "What cannot be hid?",
-    "answer": "A city set on a hill",
+    "prompt": "What cannot be hidden?",
+    "answer": "A city on a hill",
     "wrong": [
      "A coin in a field",
      "A boat at sea",
      "A seed in the ground"
     ],
     "verse": 14,
-    "proof": "A city that is set on an hill cannot be hid"
+    "proof": "A city on a hill cannot be hidden",
+    "kjvProof": "A city that is set on an hill cannot be hid"
    },
    {
-    "prompt": "Who should be glorified by our good works?",
+    "prompt": "Who should be glorified by our good deeds?",
     "answer": "Our Father in heaven",
     "wrong": [
      "Ourselves",
@@ -640,7 +684,8 @@
      "Our teachers"
     ],
     "verse": 16,
-    "proof": "glorify your Father which is in heaven"
+    "proof": "glorify your Father in heaven",
+    "kjvProof": "glorify your Father which is in heaven"
    }
   ]
  },
@@ -653,15 +698,16 @@
   "lastVerse": 11,
   "questions": [
    {
-    "prompt": "God is a very present help in what?",
-    "answer": "Trouble",
+    "prompt": "When is God our help?",
+    "answer": "In times of trouble",
     "wrong": [
-     "Trade",
-     "Harvest",
-     "Travel"
+     "In times of trade",
+     "At harvest",
+     "On a journey"
     ],
     "verse": 1,
-    "proof": "a very present help in trouble"
+    "proof": "an ever-present help in times of trouble",
+    "kjvProof": "a very present help in trouble"
    },
    {
     "prompt": "What are we told to be, so we know he is God?",
@@ -672,10 +718,11 @@
      "Afraid"
     ],
     "verse": 10,
-    "proof": "Be still, and know that I am God"
+    "proof": "Be still and know that I am God",
+    "kjvProof": "Be still, and know that I am God"
    },
    {
-    "prompt": "What does God make cease to the ends of the earth?",
+    "prompt": "What does God make cease throughout the earth?",
     "answer": "Wars",
     "wrong": [
      "Rivers",
@@ -683,7 +730,8 @@
      "Winds"
     ],
     "verse": 9,
-    "proof": "He maketh wars to cease unto the end of the earth"
+    "proof": "He makes wars to cease throughout the earth",
+    "kjvProof": "He maketh wars to cease unto the end of the earth"
    }
   ]
  },
@@ -696,7 +744,7 @@
   "lastVerse": 5,
   "questions": [
    {
-    "prompt": "What moved upon the face of the waters?",
+    "prompt": "What was moving over the waters?",
     "answer": "The Spirit of God",
     "wrong": [
      "A great wind of sand",
@@ -704,7 +752,8 @@
      "A ship"
     ],
     "verse": 2,
-    "proof": "the Spirit of God moved upon the face of the waters"
+    "proof": "the Spirit of God was hovering over the surface of the waters",
+    "kjvProof": "the Spirit of God moved upon the face of the waters"
    },
    {
     "prompt": "What did God speak into being first here?",
@@ -715,7 +764,8 @@
      "Fish"
     ],
     "verse": 3,
-    "proof": "Let there be light: and there was light"
+    "proof": "Let there be light",
+    "kjvProof": "Let there be light: and there was light"
    },
    {
     "prompt": "What did God call the darkness?",
@@ -726,7 +776,8 @@
      "Sea"
     ],
     "verse": 5,
-    "proof": "the darkness he called Night"
+    "proof": "the darkness He called “night.”",
+    "kjvProof": "the darkness he called Night"
    }
   ]
  },
@@ -739,7 +790,7 @@
   "lastVerse": 8,
   "questions": [
    {
-    "prompt": "Who is the husbandman, the vine's keeper?",
+    "prompt": "Who tends the vine?",
     "answer": "The Father",
     "wrong": [
      "Peter",
@@ -747,21 +798,23 @@
      "A hired servant"
     ],
     "verse": 1,
-    "proof": "my Father is the husbandman"
+    "proof": "My Father is the keeper of the vineyard",
+    "kjvProof": "my Father is the husbandman"
    },
    {
     "prompt": "What must a branch do to bear fruit?",
-    "answer": "Abide in the vine",
+    "answer": "Stay joined to the vine",
     "wrong": [
      "Grow alone",
      "Find more rain",
      "Grow thorns"
     ],
     "verse": 4,
-    "proof": "except it abide in the vine"
+    "proof": "unless it remains in the vine",
+    "kjvProof": "except it abide in the vine"
    },
    {
-    "prompt": "What can we do without him?",
+    "prompt": "What can we do apart from him?",
     "answer": "Nothing",
     "wrong": [
      "Most things",
@@ -769,7 +822,8 @@
      "Only hard things"
     ],
     "verse": 5,
-    "proof": "without me ye can do nothing"
+    "proof": "apart from Me you can do nothing",
+    "kjvProof": "without me ye can do nothing"
    }
   ]
  },
@@ -782,18 +836,19 @@
   "lastVerse": 26,
   "questions": [
    {
-    "prompt": "Which of these is fruit of the Spirit?",
-    "answer": "Longsuffering",
+    "prompt": "Which of these is a fruit of the Spirit?",
+    "answer": "Peace",
     "wrong": [
      "Envy",
      "Strife",
-     "Vain glory"
+     "Pride"
     ],
     "verse": 22,
-    "proof": "love, joy, peace, longsuffering"
+    "proof": "love, joy, peace",
+    "kjvProof": "love, joy, peace, longsuffering"
    },
    {
-    "prompt": "What is there against these things?",
+    "prompt": "What is there against such things?",
     "answer": "No law",
     "wrong": [
      "Many laws",
@@ -801,18 +856,20 @@
      "A great army"
     ],
     "verse": 23,
-    "proof": "against such there is no law"
+    "proof": "Against such things there is no law",
+    "kjvProof": "against such there is no law"
    },
    {
-    "prompt": "If we live in the Spirit, how should we walk?",
-    "answer": "In the Spirit",
+    "prompt": "If we live by the Spirit, how should we walk?",
+    "answer": "Following the Spirit",
     "wrong": [
      "Alone",
      "In haste",
      "In pride"
     ],
     "verse": 25,
-    "proof": "let us also walk in the Spirit"
+    "proof": "let us walk in step with the Spirit",
+    "kjvProof": "let us also walk in the Spirit"
    }
   ]
  },
@@ -825,15 +882,16 @@
   "lastVerse": 17,
   "questions": [
    {
-    "prompt": "Why put on the whole armor of God?",
-    "answer": "To stand against the devil's wiles",
+    "prompt": "Why put on the full armor of God?",
+    "answer": "To stand against the devil's tricks",
     "wrong": [
      "To win a race",
      "To impress others",
      "To go on a journey"
     ],
     "verse": 11,
-    "proof": "stand against the wiles of the devil"
+    "proof": "make your stand against the devil",
+    "kjvProof": "stand against the wiles of the devil"
    },
    {
     "prompt": "What is the shield?",
@@ -844,7 +902,8 @@
      "Salvation"
     ],
     "verse": 16,
-    "proof": "taking the shield of faith"
+    "proof": "the shield of faith",
+    "kjvProof": "taking the shield of faith"
    },
    {
     "prompt": "What is the sword of the Spirit?",
@@ -855,13 +914,14 @@
      "A sharp mind"
     ],
     "verse": 17,
-    "proof": "the sword of the Spirit, which is the word of God"
+    "proof": "the sword of the Spirit, which is the word of God",
+    "kjvProof": "the sword of the Spirit, which is the word of God"
    }
   ]
  },
  {
   "id": "59.1.2-8",
-  "title": "If any of you lack wisdom",
+  "title": "If you lack wisdom",
   "book": 59,
   "chapter": 1,
   "firstVerse": 2,
@@ -869,14 +929,15 @@
   "questions": [
    {
     "prompt": "What does the testing of faith produce?",
-    "answer": "Patience",
+    "answer": "Endurance",
     "wrong": [
      "Anger",
      "Wealth",
      "Fame"
     ],
     "verse": 3,
-    "proof": "the trying of your faith worketh patience"
+    "proof": "the testing of your faith develops perseverance",
+    "kjvProof": "the trying of your faith worketh patience"
    },
    {
     "prompt": "What should we do if we lack wisdom?",
@@ -887,10 +948,11 @@
      "Ask no one"
     ],
     "verse": 5,
-    "proof": "let him ask of God"
+    "proof": "he should ask God",
+    "kjvProof": "let him ask of God"
    },
    {
-    "prompt": "What is a wavering person like?",
+    "prompt": "What is a doubting person like?",
     "answer": "A wave of the sea",
     "wrong": [
      "A tall tree",
@@ -898,7 +960,8 @@
      "A locked door"
     ],
     "verse": 6,
-    "proof": "he that wavereth is like a wave of the sea"
+    "proof": "like a wave of the sea",
+    "kjvProof": "he that wavereth is like a wave of the sea"
    }
   ]
  },
@@ -919,18 +982,20 @@
      "A thousand"
     ],
     "verse": 4,
-    "proof": "having an hundred sheep"
+    "proof": "if he has a hundred sheep",
+    "kjvProof": "having an hundred sheep"
    },
    {
     "prompt": "What does he do when he finds it?",
-    "answer": "Lays it on his shoulders, rejoicing",
+    "answer": "Joyfully carries it on his shoulders",
     "wrong": [
      "Scolds it",
      "Sells it",
      "Leaves it there"
     ],
     "verse": 5,
-    "proof": "he layeth it on his shoulders, rejoicing"
+    "proof": "he joyfully puts it on his shoulders",
+    "kjvProof": "he layeth it on his shoulders, rejoicing"
    },
    {
     "prompt": "What brings joy in heaven?",
@@ -941,13 +1006,14 @@
      "A new temple"
     ],
     "verse": 7,
-    "proof": "joy shall be in heaven over one sinner that repenteth"
+    "proof": "one sinner who repents",
+    "kjvProof": "joy shall be in heaven over one sinner that repenteth"
    }
   ]
  },
  {
   "id": "41.4.35-41",
-  "title": "Peace, be still",
+  "title": "Even the wind obeys",
   "book": 41,
   "chapter": 4,
   "firstVerse": 35,
@@ -955,36 +1021,39 @@
   "questions": [
    {
     "prompt": "Where was Jesus during the storm?",
-    "answer": "Asleep on a pillow",
+    "answer": "Asleep in the back of the boat",
     "wrong": [
      "On the shore",
      "On a mountain",
      "Rowing"
     ],
     "verse": 38,
-    "proof": "asleep on a pillow"
+    "proof": "Jesus was in the stern, sleeping",
+    "kjvProof": "asleep on a pillow"
    },
    {
     "prompt": "What did he say to the sea?",
-    "answer": "Peace, be still",
+    "answer": "Be still",
     "wrong": [
      "Rise up",
      "Come closer",
      "Turn back"
     ],
     "verse": 39,
-    "proof": "Peace, be still"
+    "proof": "Be still!",
+    "kjvProof": "Peace, be still"
    },
    {
     "prompt": "What did he ask the disciples?",
-    "answer": "Why are ye so fearful?",
+    "answer": "Why they were so afraid",
     "wrong": [
-     "Who are you?",
-     "Where is the boat?",
-     "How far is the shore?"
+     "Who they were",
+     "Where the boat was",
+     "How far the shore was"
     ],
     "verse": 40,
-    "proof": "Why are ye so fearful?"
+    "proof": "Why are you so afraid?",
+    "kjvProof": "Why are ye so fearful?"
    }
   ]
  },
@@ -1000,26 +1069,28 @@
     "prompt": "What does the blessed person delight in?",
     "answer": "The law of the Lord",
     "wrong": [
-     "The seat of the scornful",
-     "The counsel of the ungodly",
+     "The seat of mockers",
+     "The advice of the wicked",
      "A full table"
     ],
     "verse": 2,
-    "proof": "his delight is in the law of the LORD"
+    "proof": "his delight is in the Law of the LORD",
+    "kjvProof": "his delight is in the law of the LORD"
    },
    {
     "prompt": "What is this person like?",
-    "answer": "A tree planted by rivers of water",
+    "answer": "A tree planted by water",
     "wrong": [
      "Chaff in the wind",
      "A house on sand",
      "A cloud with no rain"
     ],
     "verse": 3,
-    "proof": "like a tree planted by the rivers of water"
+    "proof": "a tree planted by streams of water",
+    "kjvProof": "like a tree planted by the rivers of water"
    },
    {
-    "prompt": "What are the ungodly like?",
+    "prompt": "What are the wicked like?",
     "answer": "Chaff the wind drives away",
     "wrong": [
      "Strong cedars",
@@ -1027,7 +1098,8 @@
      "Ripe fruit"
     ],
     "verse": 4,
-    "proof": "like the chaff which the wind driveth away"
+    "proof": "like chaff driven off by the wind",
+    "kjvProof": "like the chaff which the wind driveth away"
    }
   ]
  },
@@ -1048,7 +1120,8 @@
      "A shepherd"
     ],
     "verse": 31,
-    "proof": "there came down a certain priest that way"
+    "proof": "a priest was going down the same road",
+    "kjvProof": "there came down a certain priest that way"
    },
    {
     "prompt": "What did the Samaritan feel when he saw the man?",
@@ -1059,7 +1132,8 @@
      "Disgust"
     ],
     "verse": 33,
-    "proof": "he had compassion on him"
+    "proof": "he had compassion",
+    "kjvProof": "he had compassion on him"
    },
    {
     "prompt": "What did Jesus tell the listener to do?",
@@ -1070,7 +1144,8 @@
      "Build an inn"
     ],
     "verse": 37,
-    "proof": "Go, and do thou likewise"
+    "proof": "Go and do likewise",
+    "kjvProof": "Go, and do thou likewise"
    }
   ]
  },
@@ -1083,7 +1158,7 @@
   "lastVerse": 13,
   "questions": [
    {
-    "prompt": "After how many years would God visit them?",
+    "prompt": "After how many years would God come to them?",
     "answer": "Seventy",
     "wrong": [
      "Seven",
@@ -1091,18 +1166,20 @@
      "Twelve"
     ],
     "verse": 10,
-    "proof": "after seventy years be accomplished at Babylon"
+    "proof": "seventy years are complete",
+    "kjvProof": "after seventy years be accomplished at Babylon"
    },
    {
-    "prompt": "What kind of thoughts does God have toward them?",
-    "answer": "Thoughts of peace",
+    "prompt": "What kind of plans does God have for them?",
+    "answer": "Good plans, not harm",
     "wrong": [
-     "Thoughts of evil",
-     "No thoughts",
-     "Thoughts of war"
+     "Plans to harm them",
+     "No plans at all",
+     "Plans for war"
     ],
     "verse": 11,
-    "proof": "thoughts of peace, and not of evil"
+    "proof": "plans to prosper you and not to harm you",
+    "kjvProof": "thoughts of peace, and not of evil"
    },
    {
     "prompt": "How will they find God?",
@@ -1113,7 +1190,8 @@
      "By paying"
     ],
     "verse": 13,
-    "proof": "when ye shall search for me with all your heart"
+    "proof": "when you search for Me with all your heart",
+    "kjvProof": "when ye shall search for me with all your heart"
    }
   ]
  },
@@ -1134,7 +1212,8 @@
      "The strongest king"
     ],
     "verse": 8,
-    "proof": "He hath shewed thee, O man, what is good"
+    "proof": "He has shown you, O man, what is good",
+    "kjvProof": "He hath shewed thee, O man, what is good"
    },
    {
     "prompt": "What are we to love?",
@@ -1145,7 +1224,8 @@
      "Sleep"
     ],
     "verse": 8,
-    "proof": "to love mercy"
+    "proof": "to love mercy",
+    "kjvProof": "to love mercy"
    },
    {
     "prompt": "How should we walk with God?",
@@ -1156,13 +1236,14 @@
      "Quickly"
     ],
     "verse": 8,
-    "proof": "walk humbly with thy God"
+    "proof": "to walk humbly with your God",
+    "kjvProof": "walk humbly with thy God"
    }
   ]
  },
  {
   "id": "47.5.17-21",
-  "title": "A new creature",
+  "title": "A new creation",
   "book": 47,
   "chapter": 5,
   "firstVerse": 17,
@@ -1170,25 +1251,27 @@
   "questions": [
    {
     "prompt": "What is anyone who is in Christ?",
-    "answer": "A new creature",
+    "answer": "Someone made new",
     "wrong": [
      "A perfect judge",
      "A lonely traveller",
      "A hired servant"
     ],
     "verse": 17,
-    "proof": "he is a new creature"
+    "proof": "he is a new creation",
+    "kjvProof": "he is a new creature"
    },
    {
     "prompt": "What has passed away?",
-    "answer": "Old things",
+    "answer": "The old things",
     "wrong": [
      "The heavens",
      "All sorrow",
      "The seasons"
     ],
     "verse": 17,
-    "proof": "old things are passed away"
+    "proof": "The old has passed away",
+    "kjvProof": "old things are passed away"
    },
    {
     "prompt": "What are we called in verse 20?",
@@ -1199,7 +1282,8 @@
      "Builders of walls"
     ],
     "verse": 20,
-    "proof": "we are ambassadors for Christ"
+    "proof": "we are ambassadors for Christ",
+    "kjvProof": "we are ambassadors for Christ"
    }
   ]
  },
@@ -1220,7 +1304,8 @@
      "Nothing"
     ],
     "verse": 2,
-    "proof": "Thou knowest my downsitting and mine uprising"
+    "proof": "You know when I sit and when I rise",
+    "kjvProof": "Thou knowest my downsitting and mine uprising"
    },
    {
     "prompt": "How does David describe this knowledge?",
@@ -1231,10 +1316,11 @@
      "Not important"
     ],
     "verse": 6,
-    "proof": "Such knowledge is too wonderful for me"
+    "proof": "Such knowledge is too wonderful for me",
+    "kjvProof": "Such knowledge is too wonderful for me"
    },
    {
-    "prompt": "What leads him even in the farthest sea?",
+    "prompt": "What guides him even by the farthest sea?",
     "answer": "God's hand",
     "wrong": [
      "A bright star",
@@ -1242,7 +1328,8 @@
      "A map"
     ],
     "verse": 10,
-    "proof": "Even there shall thy hand lead me"
+    "proof": "Your hand will guide me",
+    "kjvProof": "Even there shall thy hand lead me"
    }
   ]
  },
@@ -1256,14 +1343,15 @@
   "questions": [
    {
     "prompt": "What will God wipe away?",
-    "answer": "All tears",
+    "answer": "Every tear",
     "wrong": [
      "All names",
      "All colours",
      "All books"
     ],
     "verse": 4,
-    "proof": "God shall wipe away all tears from their eyes"
+    "proof": "He will wipe away every tear",
+    "kjvProof": "God shall wipe away all tears from their eyes"
    },
    {
     "prompt": "What will there be no more of?",
@@ -1274,7 +1362,8 @@
      "People"
     ],
     "verse": 4,
-    "proof": "there shall be no more death"
+    "proof": "there will be no more death",
+    "kjvProof": "there shall be no more death"
    },
    {
     "prompt": "What does the one on the throne say?",
@@ -1285,7 +1374,8 @@
      "Go back"
     ],
     "verse": 5,
-    "proof": "Behold, I make all things new"
+    "proof": "I make all things new",
+    "kjvProof": "Behold, I make all things new"
    }
   ]
  }

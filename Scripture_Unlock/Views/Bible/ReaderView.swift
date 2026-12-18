@@ -11,18 +11,20 @@ struct ReaderView: View {
     @Query private var saved: [SavedVerse]
     @AppStorage("lastBook") private var lastBook = 43
     @AppStorage("lastChapter") private var lastChapter = 1
+    @AppStorage(Bible.Translation.storageKey) private var translation = Bible.Translation.standard
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
-    private var verses: [Bible.Verse] { Bible.shared.verses(book: book, chapter: chapter) }
+    private var verses: [Bible.Verse] { Bible.shared.verses(book: book, chapter: chapter, in: translation) }
     private var selected: Bible.Verse? { verses.first { $0.number == verse } }
 
     var body: some View {
         ScrollViewReader { scroll in
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: 14) {
+                LazyVStack(alignment: .leading, spacing: VerseSpacing.of(sizeClass)) {
                     ForEach(verses) { item in
                         row(item).id(item.number)
                     }
-                    Text(Bible.translationName).font(.footnote).foregroundStyle(.secondary).padding(.top, 8)
+                    Text(translation.name).font(.footnote).foregroundStyle(.secondary).padding(.top, 8)
                     if let next = neighbour(1) {
                         MainButton(title: "Next: \(Bible.shared.reference(book: next.0, chapter: next.1))") { move(1) }
                             .padding(.top, 8)
@@ -32,7 +34,8 @@ struct ReaderView: View {
                             .frame(maxWidth: .infinity, minHeight: 44)
                     }
                 }
-                .padding(20)
+                .padding(.horizontal, 20)
+                .padding(.vertical, sizeClass == .regular ? 32 : 20)
                 .page()
             }
             .background(Theme.background)
@@ -56,7 +59,7 @@ struct ReaderView: View {
         let isSaved = savedVerse(item) != nil
         return Button { verse = verse == item.number ? nil : item.number } label: {
             item.numbered(isSaved: isSaved)
-                .font(.title3).fontDesign(.serif).lineSpacing(6).multilineTextAlignment(.leading)
+                .verseStyle().multilineTextAlignment(.leading)
                 .padding(verse == item.number ? 12 : 0)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(verse == item.number ? Theme.gold.opacity(0.22) : .clear, in: .rect(cornerRadius: 12))
@@ -85,6 +88,7 @@ struct ReaderView: View {
         .font(.subheadline.weight(.semibold))
         .padding(.vertical, 8)
         .background(.regularMaterial, in: .rect(cornerRadius: 18))
+        .frame(maxWidth: Layout.pageWidth - 40)
         .padding(.horizontal, 20)
         .padding(.bottom, 8)
     }
@@ -113,5 +117,5 @@ struct ReaderView: View {
 }
 
 extension Bible.Verse {
-    var shareText: String { "\(text)\n\(Bible.shared.reference(self)) (\(Bible.translationShortName))" }
+    var shareText: String { "\(text)\n\(Bible.shared.reference(self)) (\(Bible.Translation.current.shortName))" }
 }
