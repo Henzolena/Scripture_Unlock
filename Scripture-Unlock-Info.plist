@@ -8,5 +8,7 @@
 	<false/>
 	<key>NSAlarmKitUsageDescription</key>
 	<string>Scripture Unlock rings your morning alarm so you can start the day with a short Bible reading.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Scripture Unlock saves the verse pictures you make to your photos.</string>
 </dict>
 </plist>

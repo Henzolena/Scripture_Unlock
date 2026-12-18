@@ -120,8 +120,10 @@ struct MainButton: View {
 
 extension Bible.Verse {
     /// The text with its small gold number, and a bookmark if it is saved.
-    func numbered(isSaved: Bool = false) -> Text {
-        let mark = isSaved ? Text("\(number) \(Image(systemName: "bookmark.fill")) ") : Text("\(number) ")
+    func numbered(isSaved: Bool = false, hasNote: Bool = false) -> Text {
+        var mark = Text("\(number) ")
+        if isSaved { mark = Text("\(mark)\(Image(systemName: "bookmark.fill")) ") }
+        if hasNote { mark = Text("\(mark)\(Image(systemName: "note.text")) ") }
         return Text("\(mark.font(.footnote.bold()).foregroundStyle(Theme.goldText))\(text)")
     }
 }

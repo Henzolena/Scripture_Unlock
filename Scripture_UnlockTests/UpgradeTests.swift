@@ -57,7 +57,7 @@ struct UpgradeTests {
             old.mainContext.insert(day)
             try old.mainContext.save()
         }
-        let new = try ModelContainer(for: Schema([Alarm.self, StreakEntry.self, SavedVerse.self]),
+        let new = try ModelContainer(for: Schema([Alarm.self, StreakEntry.self, SavedVerse.self, VerseHighlight.self, VerseNote.self]),
                                      configurations: ModelConfiguration(url: url))
         let alarms = try new.mainContext.fetch(FetchDescriptor<Alarm>())
         #expect(alarms.count == 1)
@@ -67,6 +67,28 @@ struct UpgradeTests {
         #expect(alarms.first?.toneIdentifier == "alarm_church_bell")
         #expect(alarms.first?.maxSnoozes == 1)
         #expect(try new.mainContext.fetch(FetchDescriptor<StreakEntry>()).first?.dismissedAt != nil)
+    }
+
+    /// Build 14 stored alarms, reading days and saved verses. Adding highlights and notes must keep them.
+    @Test func savedVersesSurviveAddingHighlightsAndNotes() throws {
+        let url = URL.temporaryDirectory.appending(path: "upgrade14-\(UUID()).store")
+        do {
+            let old = try ModelContainer(for: Schema([Alarm.self, StreakEntry.self, SavedVerse.self]),
+                                         configurations: ModelConfiguration(url: url))
+            old.mainContext.insert(SavedVerse(book: 43, chapter: 3, verse: 16))
+            old.mainContext.insert(StreakEntry())
+            try old.mainContext.save()
+        }
+        let new = try ModelContainer(for: Schema([Alarm.self, StreakEntry.self, SavedVerse.self, VerseHighlight.self, VerseNote.self]),
+                                     configurations: ModelConfiguration(url: url))
+        let saved = try new.mainContext.fetch(FetchDescriptor<SavedVerse>())
+        #expect(saved.map { [$0.book, $0.chapter, $0.verse] } == [[43, 3, 16]])
+        #expect(try new.mainContext.fetch(FetchDescriptor<StreakEntry>()).count == 1)
+        new.mainContext.insert(VerseHighlight(book: 43, chapter: 3, verse: 16, color: .green))
+        new.mainContext.insert(VerseNote(book: 43, chapter: 3, verses: [17, 16], text: "Love first"))
+        try new.mainContext.save()
+        #expect(try new.mainContext.fetch(FetchDescriptor<VerseHighlight>()).first?.color == .green)
+        #expect(try new.mainContext.fetch(FetchDescriptor<VerseNote>()).first?.verses == [16, 17])
     }
 
     @Test func readingTwiceInADayCountsOnce() throws {

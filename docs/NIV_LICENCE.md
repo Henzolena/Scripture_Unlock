@@ -56,6 +56,26 @@ form and ask Biblica which licence fits; one of them will redirect if needed.
 > Henok Robale
 > Ennoic, support@ennoic.io
 
+## Another route: YouVersion Platform
+
+YouVersion Platform (https://platform.youversion.com/) gives apps a free key to an API and a
+Swift package for over a thousand Bible versions, and its developer overview says that
+includes the NIV. Each version is available only after the app's organisation accepts that
+publisher's licence in the Platform portal, so the NIV still depends on Biblica's terms there.
+That may be quicker than a direct licence, but it was not tried.
+
+It does not fit the alarm as the app is built today. The caching guide
+(https://developers.youversion.com/guides/caching, read 2026-12-17) says not to store Bible text
+permanently or download Bibles in bulk, so the text is fetched over the internet when shown.
+A morning alarm must work offline, and the App Store label says "Data Not Collected"; using the
+API would need the internet and a fresh look at that label. The Platform terms, version list and
+support pages load only in a browser and were not read.
+
+A fit that keeps the alarm safe: keep the bundled BSB, WEB and KJV for the alarm and offline
+reading, and offer the NIV (and other licensed versions, perhaps an Amharic one) online only, in
+the Bible tab. Before building it: open a Platform account, check which versions the key can
+use, read the terms, and confirm what the app must send and show.
+
 ## When the licence arrives
 
 1. Add the NIV rows with `translation = 'niv'` in `tools/build_bible.py`, from a source the

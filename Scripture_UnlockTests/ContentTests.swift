@@ -5,7 +5,8 @@ import Testing
 @MainActor
 struct ContentTests {
     /// The BSB leaves 16 disputed verses out (Matthew 17:21 and others), as most modern Bibles do.
-    @Test(arguments: [(Bible.Translation.kjv, 31_102), (.bsb, 31_086)])
+    /// The WEB leaves out 5 (Luke 17:36 and others) and puts Romans 16:25-27 at 14:24-26.
+    @Test(arguments: [(Bible.Translation.kjv, 31_102), (.bsb, 31_086), (.web, 31_098)])
     func wholeBibleIsInTheApp(translation: Bible.Translation, verses: Int) {
         #expect(Bible.shared.books.count == 66)
         let total = Bible.shared.books.reduce(0) { sum, book in
@@ -18,6 +19,8 @@ struct ContentTests {
         #expect(Bible.Translation.standard == .bsb)
         #expect(Bible.Translation.bsb.name == "Berean Standard Bible")
         #expect(Bible.Translation.kjv.shortName == "KJV")
+        #expect(Bible.Translation.allCases == [.bsb, .web, .kjv])
+        #expect(Bible.Translation.web.name == "World English Bible")
     }
 
     /// An alarm once showed no verses because the file was replaced while the app was open.
@@ -37,6 +40,10 @@ struct ContentTests {
         #expect(text(19, 23, 1, .bsb).contains("The LORD is my shepherd"))
         #expect(text(66, 22, 21, .bsb).hasPrefix("The grace of the Lord Jesus"))
         #expect(text(40, 17, 21, .bsb).isEmpty)
+        #expect(text(43, 3, 16, .web).hasPrefix("For God so loved the world, that he gave his only born Son"))
+        #expect(text(19, 23, 1, .web).contains("Yahweh is my shepherd"))
+        #expect(text(42, 17, 36, .web).isEmpty)
+        #expect(!text(45, 14, 25, .web).isEmpty)
         #expect(text(43, 3, 16).hasPrefix("For God so loved the world"))
         #expect(text(40, 2, 16).hasPrefix("Then Herod"))
         #expect(text(41, 4, 40).contains("Why are ye so fearful?"))

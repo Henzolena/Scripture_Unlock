@@ -6,7 +6,8 @@ struct TodayView: View {
     @Environment(AlarmCenter.self) private var center
     @Query private var alarms: [Alarm]
     @Query private var entries: [StreakEntry]
-    @State private var reading: Passage?
+    @AppStorage(ReadingPlan.storageKey) private var plan = ReadingPlan.standard
+    @State private var reading: Reading?
 
     private var readDays: [Date] { entries.filter { $0.dismissedAt != nil }.map(\.date) }
     private var isReadToday: Bool { readDays.contains { Calendar.current.isDateInToday($0) } }
@@ -15,7 +16,7 @@ struct TodayView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {
-                    if let passage = PassageLibrary.forDay() { readingCard(passage) }
+                    if let today = plan.today() { readingCard(today) }
                     AlarmProblemRow()
                     alarmRow
                     week
@@ -26,18 +27,18 @@ struct TodayView: View {
             .background(Theme.background)
             .screenTitle("Today")
         }
-        .fullScreenCover(item: $reading) { passage in
-            ReadingFlow(passage: passage, questionCount: 2) { reading = nil }.largerTextOnIPad()
+        .fullScreenCover(item: $reading) { today in
+            ReadingFlow(reading: today, questionCount: 2) { reading = nil }.largerTextOnIPad()
         }
     }
 
-    private func readingCard(_ passage: Passage) -> some View {
+    private func readingCard(_ today: Reading) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Label(isReadToday ? "Done today" : "Today's reading", systemImage: isReadToday ? "checkmark.circle.fill" : "book.fill")
                 .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.gold)
-            Text(passage.title).font(.title.bold()).fontDesign(.serif)
-            Text(Bible.shared.reference(passage)).foregroundStyle(.white.opacity(0.8))
-            MainButton(title: isReadToday ? "Read again" : "Read now", dark: true) { reading = passage }
+            Text(today.title).font(.title.bold()).fontDesign(.serif)
+            Text(plan == .favourites ? today.detail : "\(plan.name) · \(today.detail)").foregroundStyle(.white.opacity(0.8))
+            MainButton(title: isReadToday ? "Read again" : "Read now", dark: true) { reading = today }
                 .padding(.top, 10)
         }
         .foregroundStyle(.white)

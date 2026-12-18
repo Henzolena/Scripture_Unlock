@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-/// Asks a passage's questions until each has been answered correctly.
+/// Asks a reading's questions until each has been answered correctly.
 ///
 /// A missed question shows the verse that answers it, then comes back at the end with its
 /// choices in a new order. It can never run out, so nobody gets stuck.
@@ -20,8 +20,12 @@ final class QuestionRound {
     let total: Int
     private var waiting: [Passage.Question]
 
-    init(passage: Passage, count: Int) {
-        let chosen = Array(passage.questions.shuffled().prefix(max(1, count)))
+    convenience init(passage: Passage, count: Int) {
+        self.init(questions: passage.questions, count: count)
+    }
+
+    init(questions: [Passage.Question], count: Int) {
+        let chosen = Array(questions.shuffled().prefix(max(1, count)))
         total = chosen.count
         waiting = chosen
         next()

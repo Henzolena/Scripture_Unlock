@@ -22,9 +22,9 @@ final class Bible {
         var id: Int { book * 1_000_000 + chapter * 1_000 + number }
     }
 
-    /// The translations inside `bible.sqlite`. Both are public domain (see docs/CONTENT.md).
+    /// The translations inside `bible.sqlite`. All are public domain (see docs/CONTENT.md).
     enum Translation: String, CaseIterable, Identifiable, Sendable {
-        case bsb, kjv
+        case bsb, web, kjv
 
         /// Where the user's choice is kept. Views read it with `@AppStorage(Translation.storageKey)`.
         static let storageKey = "bibleTranslation"
@@ -36,7 +36,13 @@ final class Bible {
 
         var id: String { rawValue }
         /// Shown wherever the text is quoted.
-        var name: String { self == .bsb ? "Berean Standard Bible" : "King James Version" }
+        var name: String {
+            switch self {
+            case .bsb: "Berean Standard Bible"
+            case .web: "World English Bible"
+            case .kjv: "King James Version"
+            }
+        }
         var shortName: String { rawValue.uppercased() }
     }
 
@@ -101,6 +107,22 @@ final class Bible {
         guard let first else { return place }
         guard let last, last != first else { return "\(place):\(first)" }
         return "\(place):\(first)-\(last)"
+    }
+
+    /// "Genesis 1-3", or "Genesis 50; Exodus 1-2" when a reading crosses into the next book.
+    func reference(chapters parts: [Reading.Part]) -> String {
+        var groups: [(book: Int, first: Int, last: Int)] = []
+        for part in parts {
+            if let last = groups.last, last.book == part.book, last.last + 1 == part.chapter {
+                groups[groups.count - 1].last = part.chapter
+            } else {
+                groups.append((part.book, part.chapter, part.chapter))
+            }
+        }
+        return groups.map { group in
+            guard group.first != group.last else { return reference(book: group.book, chapter: group.first) }
+            return "\(self.book(group.book)?.name ?? "") \(group.first)-\(group.last)"
+        }.joined(separator: "; ")
     }
 
     func reference(_ passage: Passage) -> String {

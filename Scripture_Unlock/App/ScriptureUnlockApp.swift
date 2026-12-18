@@ -7,6 +7,6 @@ struct ScriptureUnlockApp: App {
         WindowGroup {
             RootView().environment(AlarmCenter.shared)
         }
-        .modelContainer(for: [Alarm.self, StreakEntry.self, SavedVerse.self])
+        .modelContainer(for: [Alarm.self, StreakEntry.self, SavedVerse.self, VerseHighlight.self, VerseNote.self])
     }
 }

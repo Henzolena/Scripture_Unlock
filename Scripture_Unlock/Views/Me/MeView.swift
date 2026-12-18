@@ -1,14 +1,17 @@
 import SwiftData
 import SwiftUI
 
-/// Progress, saved verses and settings, on one page.
+/// Progress, saved verses, highlights, notes and settings, on one page.
 struct MeView: View {
     @Environment(AlarmCenter.self) private var center
     @Environment(\.openURL) private var openURL
     @Query private var entries: [StreakEntry]
     @Query private var saved: [SavedVerse]
+    @Query private var highlights: [VerseHighlight]
+    @Query private var notes: [VerseNote]
     @AppStorage("appearance") private var appearance = "system"
     @AppStorage(Bible.Translation.storageKey) private var translation = Bible.Translation.standard
+    @AppStorage(ReadingPlan.storageKey) private var plan = ReadingPlan.standard
 
     private var readDays: [Date] { entries.filter { $0.dismissedAt != nil }.map(\.date) }
 
@@ -29,10 +32,19 @@ struct MeView: View {
                         NavigationLink { SavedVersesView() } label: {
                             LabeledContent { Text("\(saved.count)") } label: { Label("Saved verses", systemImage: "bookmark") }
                         }
+                        NavigationLink { HighlightsView() } label: {
+                            LabeledContent { Text("\(highlights.count)") } label: { Label("Highlights", systemImage: "highlighter") }
+                        }
+                        NavigationLink { NotesView() } label: {
+                            LabeledContent { Text("\(notes.count)") } label: { Label("Notes", systemImage: "note.text") }
+                        }
                         NavigationLink { AlarmsView() } label: { Label("Alarms", systemImage: "alarm") }
                     }
 
                     Section("Settings") {
+                        NavigationLink { ReadingPlanView() } label: {
+                            LabeledContent { Text(plan.name) } label: { Label("Daily reading", systemImage: "calendar") }
+                        }
                         Picker(selection: $translation) {
                             ForEach(Bible.Translation.allCases) { Text("\($0.name) (\($0.shortName))").tag($0) }
                         } label: { Label("Bible", systemImage: "book") }
@@ -71,56 +83,13 @@ struct MeView: View {
     }
 }
 
-struct SavedVersesView: View {
-    @Environment(\.modelContext) private var context
-    @Query(sort: \SavedVerse.savedAt, order: .reverse) private var saved: [SavedVerse]
-    @AppStorage(Bible.Translation.storageKey) private var translation = Bible.Translation.standard
-    @Environment(\.horizontalSizeClass) private var sizeClass
-
-    /// A few verses (Matthew 17:21 and others) have no BSB text, so those fall back to the KJV.
-    private func text(of item: SavedVerse) -> Bible.Verse? {
-        Bible.shared.verses(book: item.book, chapter: item.chapter, from: item.verse, to: item.verse, in: translation).first
-            ?? Bible.shared.verses(book: item.book, chapter: item.chapter, from: item.verse, to: item.verse, in: .kjv).first
-    }
-
-    var body: some View {
-        List {
-            ForEach(saved) { item in
-                if let verse = text(of: item) {
-                    NavigationLink { ReaderView(book: item.book, chapter: item.chapter, verse: item.verse) } label: {
-                        VStack(alignment: .leading, spacing: sizeClass == .regular ? 8 : 4) {
-                            Text(Bible.shared.reference(verse)).font(.subheadline.bold()).foregroundStyle(Theme.goldText)
-                            Text(verse.text).fontDesign(.serif)
-                                .font(sizeClass == .regular ? .title3 : .body)
-                                .lineSpacing(sizeClass == .regular ? 6 : 0)
-                        }
-                        .padding(.vertical, sizeClass == .regular ? 14 : 2)
-                    }
-                }
-            }
-            .onDelete { for item in $0.map({ saved[$0] }) { context.delete(item) } }
-            .listRowBackground(Theme.card)
-        }
-        .scrollContentBackground(.hidden)
-        .readableList()
-        .background(Theme.background)
-        .overlay {
-            if saved.isEmpty {
-                ContentUnavailableView("No saved verses", systemImage: "bookmark",
-                                       description: Text("In the Bible, tap a verse and choose Save."))
-            }
-        }
-        .navigationTitle("Saved verses")
-    }
-}
-
 struct PrivacyView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 Text("Your reading stays on your device.").font(.title2.bold()).fontDesign(.serif)
                 Text("There is no account. This app does not collect, send or sell any information about you.")
-                Text("Your alarms, reading days and saved verses are stored on this device. They may be included in your own backup. Deleting the app deletes them.")
+                Text("Your alarms, reading days, saved verses, highlights and notes are stored on this device. They may be included in your own backup. Deleting the app deletes them.")
                 Text("The Bible and the questions are inside the app, so it works without the internet.")
             }
             .frame(maxWidth: .infinity, alignment: .leading)

@@ -8,6 +8,8 @@ struct RingingView: View {
     @State private var sound: AlarmSound
     @State private var isReading = false
     @State private var askToStop = false
+    /// Fixed when the alarm rings, so the wake screen and the reading always agree.
+    @State private var reading = TodayReading.current()
     @ScaledMetric(relativeTo: .largeTitle) private var clockSize = 76.0
 
     init(alarm: Alarm) {
@@ -17,8 +19,8 @@ struct RingingView: View {
 
     var body: some View {
         Group {
-            if isReading, let passage = PassageLibrary.forDay() {
-                ReadingFlow(passage: passage, questionCount: alarm.questions, isAlarm: true, onTouch: sound.touched) {
+            if isReading, let reading {
+                ReadingFlow(reading: reading, questionCount: alarm.questions, isAlarm: true, onTouch: sound.touched) {
                     sound.finish()
                     center.finishRing()
                 }
@@ -39,8 +41,8 @@ struct RingingView: View {
             }
             Text(Calendar.current.component(.hour, from: Date()) < 12 ? "Good morning" : "Time to read")
                 .font(.title).fontDesign(.serif)
-            if let passage = PassageLibrary.forDay() {
-                Text("\(passage.title)\n\(Bible.shared.reference(passage))")
+            if let reading {
+                Text("\(reading.title)\n\(reading.detail)")
                     .multilineTextAlignment(.center).foregroundStyle(.white.opacity(0.75))
             }
             Spacer()

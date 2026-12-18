@@ -5,7 +5,7 @@ import SwiftUI
 struct ReadingFlow: View {
     enum Stage { case reading, questions, done }
 
-    let passage: Passage
+    let reading: Reading
     var isAlarm = false
     var onTouch: () -> Void = {}
     let onClose: () -> Void
@@ -13,17 +13,22 @@ struct ReadingFlow: View {
     @Environment(\.modelContext) private var context
     @State private var stage: Stage
     @State private var round: QuestionRound
-    private let verses: [Bible.Verse]
+    private let sections: [(heading: String?, verses: [Bible.Verse])]
 
-    init(passage: Passage, questionCount: Int, isAlarm: Bool = false, stage: Stage = .reading,
+    init(reading: Reading, questionCount: Int, isAlarm: Bool = false, stage: Stage = .reading,
          onTouch: @escaping () -> Void = {}, onClose: @escaping () -> Void) {
-        self.passage = passage
+        self.reading = reading
         self.isAlarm = isAlarm
         self.onTouch = onTouch
         self.onClose = onClose
         _stage = State(initialValue: stage)
-        _round = State(initialValue: QuestionRound(passage: passage, count: questionCount))
-        verses = Bible.shared.verses(of: passage)
+        let sections = reading.sections()
+        self.sections = sections
+        // Plan days have no written questions, so they get missing-word questions from what was read.
+        let questions = reading.questions.isEmpty
+            ? MissingWord.questions(from: sections.flatMap(\.verses), count: questionCount)
+            : reading.questions
+        _round = State(initialValue: QuestionRound(questions: questions, count: questionCount))
     }
 
     var body: some View {
@@ -37,7 +42,7 @@ struct ReadingFlow: View {
                 .padding(.horizontal, 12)
             }
             switch stage {
-            case .reading: reading
+            case .reading: readingPage
             case .questions: questions
             case .done: done
             }
@@ -47,25 +52,48 @@ struct ReadingFlow: View {
         .animation(.default, value: stage)
     }
 
-    private var reading: some View {
-        page(title: passage.title, subtitle: "\(Bible.shared.reference(passage)) (\(Bible.Translation.current.shortName))") {
-            VerseText(verses: verses)
+    private var readingPage: some View {
+        page(title: reading.title, subtitle: "\(reading.detail) (\(Bible.Translation.current.shortName))") {
+            VStack(alignment: .leading, spacing: 28) {
+                ForEach(sections.indices, id: \.self) { index in
+                    VStack(alignment: .leading, spacing: 14) {
+                        if let heading = sections[index].heading {
+                            Text(heading).font(.title2.bold()).fontDesign(.serif).foregroundStyle(Theme.goldText)
+                                .accessibilityAddTraits(.isHeader)
+                        }
+                        VerseText(verses: sections[index].verses)
+                    }
+                }
+            }
         } button: {
-            MainButton(title: "I've read it") { stage = .questions }
+            MainButton(title: "I've read it") {
+                // A very short reading may give no missing-word question; then reading is enough.
+                if round.isFinished { finish() } else { stage = .questions }
+            }
         }
     }
 
     @ViewBuilder
     private var questions: some View {
         if let missed = round.missed {
-            page(title: "Look again", subtitle: missed.prompt) {
-                VerseText(verses: verses.filter { abs($0.number - missed.verse) <= 1 }, highlight: missed.verse)
+            page(title: "Look again", subtitle: missed.quote == nil ? missed.prompt : "The missing word was \u{201C}\(missed.answer)\u{201D}.") {
+                VerseText(verses: nearby(missed), highlight: missed.verse)
             } button: {
                 MainButton(title: "Continue") { round.continueAfterMiss() }
             }
         } else if let asked = round.current {
             page(title: asked.question.prompt, subtitle: "\(round.correct + 1) of \(round.total)") {
                 VStack(spacing: 12) {
+                    if let quote = asked.question.quote {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(Bible.shared.reference(book: asked.question.book ?? 1, chapter: asked.question.chapter ?? 1,
+                                                        first: asked.question.verse))
+                                .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.goldText)
+                            Text(quote).verseStyle()
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.bottom, 8)
+                    }
                     ForEach(asked.choices, id: \.self) { choice in
                         Button {
                             let right = round.answer(choice)
@@ -89,7 +117,7 @@ struct ReadingFlow: View {
             Image(systemName: "checkmark.circle.fill").font(.system(size: 72)).foregroundStyle(Theme.goldText)
                 .accessibilityHidden(true)
             Text(isAlarm ? "Have a good day" : "Well done").font(.largeTitle.bold()).fontDesign(.serif)
-            Text("You read \(Bible.shared.reference(passage)).").foregroundStyle(.secondary)
+            Text("You read \(reading.reference).").foregroundStyle(.secondary)
             Spacer()
             MainButton(title: "Done", action: onClose)
         }
@@ -99,7 +127,15 @@ struct ReadingFlow: View {
 
     private func finish() {
         StreakEntry.markRead(attempts: round.attempts, correct: round.correct, in: context)
+        if let plan = reading.plan, let day = reading.day { plan.markRead(day: day) }
         stage = .done
+    }
+
+    /// The verse that answers a missed question and the ones either side of it.
+    private func nearby(_ question: Passage.Question) -> [Bible.Verse] {
+        let book = question.book ?? reading.parts[0].book
+        let chapter = question.chapter ?? reading.parts[0].chapter
+        return sections.flatMap(\.verses).filter { $0.book == book && $0.chapter == chapter && abs($0.number - question.verse) <= 1 }
     }
 
     private func page<Content: View, Action: View>(

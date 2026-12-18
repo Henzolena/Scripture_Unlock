@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Build the offline Bible that ships inside the app.
 
-Two translations, both public domain:
+Three translations, all public domain:
   kjv  King James Version, from english.json in the Ethiopian-Bible-Api project,
        shaped {"books": [{"number": 1, "chapters": [[verse, ...]]}]}
   bsb  Berean Standard Bible, the default. bsb.txt from https://bereanbible.com/bsb.txt
        (read 2026-12-17): three header lines, then "Genesis 1:1<TAB>text" per verse.
+  web  World English Bible. eng-web_vpl.txt from https://ebible.org/Scriptures/eng-web_vpl.zip
+       (2020 stable text, read 2026-12-17): "GEN 1:1 text" per verse. "World English Bible" is
+       eBible.org's trademark, so the text must not be changed under that name.
 Output: Scripture_Unlock/Resources/Bible/bible.sqlite
 
-Usage : python3 tools/build_bible.py <path to english.json> <path to bsb.txt>
+Usage : python3 tools/build_bible.py <english.json> <bsb.txt> <eng-web_vpl.txt>
 
 The source drops or splits verses in some chapters (Matthew 2:16 is missing, for example)
 and leaves margin notes in others. `kjv_repairs.json` replaces those chapters with the
@@ -73,7 +76,31 @@ def add_bsb(db, path):
     assert seen == 31102, f"bsb.txt should list 31,102 verses, found {seen}"
 
 
-def main(source, bsb):
+# The deuterocanonical books in the WEB file. The app has the 66 books of the Protestant Bible.
+WEB_EXTRA = {"TOB", "JDT", "ESG", "WIS", "SIR", "BAR", "1MA", "2MA", "1ES", "PRM", "PSX", "3MA",
+             "4ES", "4MA", "DNG"}
+
+
+def add_web(db, path):
+    """The WEB numbers verses like the KJV except at the end of Romans, where it puts the
+    closing doxology at 14:24-26 and leaves 16:25-27 out. Five disputed verses are empty
+    (Luke 17:36 and others) and get no row."""
+    codes, seen = [], 0
+    for line in pathlib.Path(path).read_text(encoding="utf-8-sig").splitlines():
+        code, c, v, text = re.fullmatch(r"(\w{3}) (\d+):(\d+) ?(.*)", line).groups()
+        if code in WEB_EXTRA:
+            continue
+        if code not in codes:
+            codes.append(code)
+        seen += 1
+        text = re.sub(r"\s+", " ", text.replace("\u00a0", "")).strip()
+        if text:
+            db.execute("insert into verse values('web',?,?,?,?)", (len(codes), int(c), int(v), text))
+    assert len(codes) == 66 and codes[0] == "GEN" and codes[-1] == "REV", codes
+    assert seen == 31103, f"the WEB file should list 31,103 verses, found {seen}"
+
+
+def main(source, bsb, web):
     root = pathlib.Path(__file__).resolve().parent.parent
     target = root / "Scripture_Unlock/Resources/Bible/bible.sqlite"
     target.unlink(missing_ok=True)
@@ -95,13 +122,15 @@ def main(source, bsb):
                 assert text, (name, c, v)
                 db.execute("insert into verse values('kjv',?,?,?,?)", (book["number"], c, v, text))
     add_bsb(db, bsb)
+    add_web(db, web)
     db.commit()
     count = dict(db.execute("select translation, count(*) from verse group by translation"))
     assert count["kjv"] == 31102, f"the King James Version has 31,102 verses, found {count['kjv']}"
     assert count["bsb"] == 31086, f"the BSB has 31,086 verses with text, found {count['bsb']}"
+    assert count["web"] == 31098, f"the WEB has 31,098 verses with text, found {count['web']}"
     db.execute("vacuum")
     print("verses:", count, "->", target)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], sys.argv[3])

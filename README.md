@@ -4,6 +4,13 @@ An iPhone alarm that wakes you to a short Bible reading. It rings, you read a fe
 you answer a question or two, and the day starts.
 
 - **Three tabs:** Today, Bible, Me.
+- **Three Bibles, all public domain:** Berean Standard Bible (default), World English Bible and
+  King James Version.
+- **Daily reading:** 30 favourite passages with written questions, or a plan through the whole
+  Bible (in a year, or a chapter a day), the New Testament, the Gospels, or Psalms and Proverbs.
+  Plan days ask "which word is missing?" questions made from the chapters just read.
+- **Verse tools:** select several verses at once to highlight them in four colours, write a
+  note, save, copy, share as a picture, or compare the three Bibles.
 - **No account and no server.** The Bible and the questions are inside the app.
 - **iOS 26.1 or later**, because it uses Apple's AlarmKit to ring in silent mode and Focus.
 

@@ -18,6 +18,11 @@ nonisolated struct Passage: Codable, Identifiable, Hashable, Sendable {
         let verse: Int
         let proof: String
         let kjvProof: String
+        /// Set only on missing-word questions: where the verse is (a plan day can span several
+        /// chapters and books) and the verse with its word blanked out.
+        var book: Int? = nil
+        var chapter: Int? = nil
+        var quote: String? = nil
     }
 }
 
